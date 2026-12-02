@@ -27,6 +27,7 @@
       <article class="stat-card"><div id="a1-count" class="num">—</div><div class="lbl">A1 entries</div></article>
     </section>
 
+    <p id="data-meta" class="caption"></p>
     <div id="status" class="status" role="status">Loading CAPES data…</div>
 
     <nav class="tabs" role="tablist" aria-label="CAPES sections">
@@ -66,7 +67,7 @@
       <p id="journal-caption" class="caption"></p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Journal</th><th>ISSN</th><th>Percentile</th><th>Estrato</th><th>Areas</th><th>Scopus</th></tr></thead>
+          <thead><tr><th>Journal</th><th>ISSN</th><th>Scopus %</th><th>WoS %</th><th>Estrato</th><th>Areas</th><th>Scopus</th></tr></thead>
           <tbody id="journal-body"></tbody>
         </table>
       </div>
@@ -102,7 +103,7 @@
       <p id="conference-caption" class="caption"></p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Acronym</th><th>Conference</th><th>Estrato</th><th>Areas</th><th>Submission</th><th>Event</th></tr></thead>
+          <thead><tr><th>Acronym</th><th>Conference</th><th>h5</th><th>CE-SBC</th><th>Estrato</th><th>Areas</th><th>Submission</th><th>Event</th></tr></thead>
           <tbody id="conference-body"></tbody>
         </table>
       </div>
@@ -115,7 +116,7 @@
       <div class="chart-grid"><div id="journal-areas" class="chart"></div><div id="conference-areas" class="chart"></div></div>
       <article class="explanation">
         <h2>How estratos are assigned</h2>
-        <p>For <strong>journals</strong>, the estrato shown is the one computed from the Scopus highest-category percentile, following the CAPES Procedure 2 bands (A1 ≥ 87.5%, A2 ≥ 75%, A3 ≥ 62.5%, A4 ≥ 50%, A5 ≥ 37.5%, A6 ≥ 25%, A7 ≥ 12.5%, A8 &lt; 12.5%). For <strong>conferences</strong>, the estrato comes from the curated CE-SBC classification (H5-index based, with Top10/Top20 adjustment).</p>
+        <p>Rules from the CAPES <em>Documento de Área 02 — Computação</em>, cycle 2025–2028 (section 2.2). For <strong>journals</strong>, the estrato comes from the <strong>higher</strong> of the Scopus (CiteScore) and Web of Science (JIF) percentiles, using the best subject category, in eight equal bands (A1 ≥ 87.5, A2 ≥ 75, A3 ≥ 62.5, A4 ≥ 50, A5 ≥ 37.5, A6 ≥ 25, A7 ≥ 12.5, A8 &lt; 12.5). SBC journals may move up to two levels at the committee's discretion (shown as “SBC ↑”). For <strong>conferences</strong>, the estrato comes from the Google Scholar h5-index (A1 ≥ 35, A2 ≥ 25, A3 ≥ 20, A4 ≥ 15, A5 ≥ 12, A6 ≥ 9, A7 ≥ 6, A8 &gt; 0), then the SBC Special Committees' rating: Top10 +2 levels, Top20 +1, relevant unchanged, with the qualitative gain capped at A3. Without h5, “Top” events get A7 and “relevant” ones A8; events with neither are not considered (NC). Traditional SBC events get at least A4 (≥ 20 editions) or A5 (≥ 10). When a conference publishes its full papers in a journal (e.g. Eurographics → CGF, IEEE VIS → TVCG, SIGGRAPH → TOG), the higher of the two is shown, following our group's rule. Tags: <em>new</em> = added in Dec 2026; <em>changed</em> = different from the previous list; <em>unverified</em> / <em>check</em> = data could not be confirmed, check before relying on it. In this cycle CAPES no longer publishes a per-venue list, so these are estimates recomputed yearly. <strong>This list keeps only venues rated A1–A4</strong> (our group's cut): venues without a CAPES metric or rated A5–A8 were removed.</p>
       </article>
     </section>
 
@@ -137,7 +138,7 @@
           <article><h3>Web of Science</h3><p>JCR / percentile</p></article>
           <article><h3>Google Scholar</h3><p>Conference H5-index</p></article>
           <article><h3>CE-SBC</h3><p>Top 10 and Top 20</p></article>
-          <article><h3>COPE</h3><p>List of predatory publishers</p></article>
+          <article><h3>COPE</h3><p>Good editorial practices</p></article>
         </div>
         <aside class="guide-note"><h3>Key points</h3><ul>
           <li><strong>N</strong> = average number of permanent faculty members (excluding PPJ and PPS).</li>
@@ -153,7 +154,7 @@
           <div class="table-wrap"><table><caption>Percentile table</caption><thead><tr><th scope="col">Tier</th><th scope="col">Percentile</th><th scope="col">Band</th></tr></thead><tbody><tr><th scope="row">A1</th><td>≥ 87.5</td><td>Top 12.5%</td></tr><tr><th scope="row">A2</th><td>≥ 75.0</td><td>Top 25%</td></tr><tr><th scope="row">A3</th><td>≥ 62.5</td><td>Top 37.5%</td></tr><tr><th scope="row">A4</th><td>≥ 50.0</td><td>Top 50%</td></tr><tr><th scope="row">A5</th><td>≥ 37.5</td><td>Top 62.5%</td></tr><tr><th scope="row">A6</th><td>≥ 25.0</td><td>Top 75%</td></tr><tr><th scope="row">A7</th><td>≥ 12.5</td><td>Top 87.5%</td></tr><tr><th scope="row">A8</th><td>&lt; 12.5</td><td>Bottom</td></tr></tbody></table></div>
           <div class="guide-stack">
             <article class="guide-card"><h3>SBC adjustment</h3><p>Journals published by SBC can move up <strong>up to 2 tiers</strong>.</p><p class="caption">E.g.: A6 → A4; A4 → A2.</p></article>
-            <article class="guide-card"><h3>COPE exclusion</h3><p>Publishers on the COPE predatory list are excluded.</p><a href="https://publicationethics.org/" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></article>
+            <article class="guide-card"><h3>COPE exclusion</h3><p>Only journals from publishers that follow good editorial practices (COPE guidelines) are considered. Very recent journals with high percentiles are tagged “check”.</p><a href="https://publicationethics.org/" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></article>
             <article class="guide-card"><h3>Calculation</h3><code>percentile = MAX(Scopus, WoS)</code></article>
           </div>
         </div>

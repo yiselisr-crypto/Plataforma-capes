@@ -1,10 +1,12 @@
 'use strict';
 
-const ESTRATO_ORDER = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'C'];
+// Escala do ciclo 2025-2028 (Documento de Área 02 — Computação). NC = não considerado / sem dado verificável.
+const ESTRATO_ORDER = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'NC'];
 const ESTRATO_COLORS = {
   A1: '#C8962B', A2: '#D6A93E', A3: '#E0BC5C', A4: '#E8CE86',
-  B1: '#7E93A6', B2: '#8FA1B0', B3: '#A3B1BC', B4: '#B9C3CB', C: '#C9CDD2',
+  A5: '#7E93A6', A6: '#8FA1B0', A7: '#A3B1BC', A8: '#B9C3CB', NC: '#5B6470',
 };
+const STATUS_LABEL = { novo: 'new', alterado: 'changed', confirmado: '', 'não verificado': 'unverified' };
 
 let journals = [];
 let conferences = [];
@@ -26,6 +28,7 @@ function normalizeRows(rows) {
     ...row,
     areas: Array.isArray(row.areas) ? row.areas : [],
     areas_str: Array.isArray(row.areas) ? row.areas.join(', ') : '',
+    estrato: row.estrato || 'NC',
   }));
 }
 
@@ -205,6 +208,27 @@ function createMultiSelect({ rootId, options, selected, placeholder, emptyMessag
   renderOptions();
 }
 
+function details(row) {
+  const lines = [...(row.notes ?? []), ...(row.flags ?? [])];
+  if (row.estrato_prev && row.estrato_prev !== row.estrato) lines.push(`previous list: ${row.estrato_prev}`);
+  if (row.qualis_2021_2024) lines.push(`official Qualis 2021-2024: ${row.qualis_2021_2024}`);
+  if (row.estrato_potencial) lines.push(`pending check: would be ${row.estrato_potencial} if the h5 is confirmed in Google Scholar`);
+  return lines.join('\n');
+}
+
+function tags(row) {
+  const out = [];
+  const label = STATUS_LABEL[row.status];
+  if (label) out.push(`<span class="tag tag-${label}">${label}</span>`);
+  if ((row.flags ?? []).length) out.push(`<span class="tag tag-warn" title="${escapeHtml(row.flags.join('\n'))}">check</span>`);
+  if (row.estrato_sbc_max) out.push(`<span class="tag" title="SBC journal: may move up to ${escapeHtml(row.estrato_sbc_max)} (committee decision)">SBC ↑${escapeHtml(row.estrato_sbc_max)}</span>`);
+  return out.join(' ');
+}
+
+function pct(value) {
+  return value == null || value === '' ? '' : `${escapeHtml(value)}`;
+}
+
 function renderJournals() {
   const filtered = applyFilters(
     journals,
@@ -216,11 +240,11 @@ function renderJournals() {
   byId('journal-caption').textContent = `${filtered.length} of ${journals.length} journals`;
   byId('journal-body').innerHTML = filtered.length ? filtered.map((row) => `
     <tr>
-      <td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.issn)}</td>
-      <td>${row.percentile == null || row.percentile === '' ? '' : `${escapeHtml(row.percentile)}%`}</td>
-      <td>${badge(row.estrato)}</td><td>${escapeHtml(row.areas_str)}</td>
+      <td title="${escapeHtml(details(row))}">${escapeHtml(row.name)} ${tags(row)}</td><td>${escapeHtml(row.issn)}</td>
+      <td>${pct(row.percentile)}</td><td>${pct(row.percentile_wos)}</td>
+      <td title="${escapeHtml(details(row))}">${badge(row.estrato)}</td><td>${escapeHtml(row.areas_str)}</td>
       <td>${row.scopus_url ? `<a href="${escapeHtml(row.scopus_url)}" target="_blank" rel="noopener noreferrer">open ↗</a>` : ''}</td>
-    </tr>`).join('') : '<tr><td class="empty" colspan="6">No journals match these filters.</td></tr>';
+    </tr>`).join('') : '<tr><td class="empty" colspan="7">No journals match these filters.</td></tr>';
 }
 
 function renderConferences() {
@@ -233,9 +257,12 @@ function renderConferences() {
 
   byId('conference-caption').textContent = `${filtered.length} of ${conferences.length} conferences`;
   byId('conference-body').innerHTML = filtered.length ? filtered.map((row) => `
-    <tr><td>${escapeHtml(row.sigla)}</td><td>${escapeHtml(row.name)}</td><td>${badge(row.estrato)}</td>
+    <tr><td>${escapeHtml(row.sigla)}</td>
+    <td title="${escapeHtml(details(row))}">${escapeHtml(row.name)} ${tags(row)}${row.partner_journal ? `<div class="sub">via journal: ${escapeHtml(row.partner_journal)} (${escapeHtml(row.partner_estrato ?? '—')})</div>` : ''}</td>
+    <td>${row.h5 ?? ''}</td><td>${escapeHtml(row.ce_sbc ?? '')}</td>
+    <td title="${escapeHtml(details(row))}">${badge(row.estrato)}${row.estrato_potencial ? `<div class="sub">${escapeHtml(row.estrato_potencial)}? pending</div>` : ''}</td>
     <td>${escapeHtml(row.areas_str)}</td><td>${escapeHtml(row.submission)}</td><td>${escapeHtml(row.event_date)}</td></tr>`).join('')
-    : '<tr><td class="empty" colspan="6">No conferences match these filters.</td></tr>';
+    : '<tr><td class="empty" colspan="8">No conferences match these filters.</td></tr>';
 }
 
 function distributionData(rows) {
@@ -305,6 +332,9 @@ async function init() {
     journals = normalizeRows(raw.revistas);
     conferences = normalizeRows(raw.conferencias);
     areas = Array.isArray(raw.areas) ? raw.areas : [];
+    if (raw.meta && byId('data-meta')) {
+      byId('data-meta').textContent = `Data updated ${raw.meta.generated} · indicators checked against Scopus (CiteScore 2025) and Google Scholar Metrics (2025 edition) on 2026-12-02 · ${raw.meta.rules}. Hover a name or estrato to see how it was computed. Unofficial estimate: the final classification is the CAPES committee's.`;
+    }
 
     byId('journal-count').textContent = journals.length;
     byId('conference-count').textContent = conferences.length;

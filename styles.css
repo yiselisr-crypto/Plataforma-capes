@@ -341,3 +341,10 @@ a { color: var(--gold); }
   .concept-list li { flex-wrap: wrap; }
   .concept-band { margin-left: 4rem; }
 }
+
+/* status tags (Dec 2026) */
+.tag { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; font-size: .68rem; font-weight: 600; letter-spacing: .02em; border: 1px solid #3a424d; color: #9AA3AD; vertical-align: middle; }
+.tag-new { border-color: #5f8f5a; color: #9ccf96; }
+.tag-changed { border-color: #8a7a3a; color: #e0bc5c; }
+.tag-unverified, .tag-warn { border-color: #9a5b4f; color: #e39a8c; cursor: help; }
+td .sub { font-size: .75rem; margin-top: 2px; }
