@@ -2753,6 +2753,26 @@
    "retrieved": "2026-12-02",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 42 dias até a decisão após a revisão."
+  },
+  "0884-8173": {
+   "days": 32,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/ijis/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0824-7935": {
+   "days": 36,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/14678640/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
   }
  }
 }
