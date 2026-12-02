@@ -1,0 +1,21 @@
+name: Validate data
+
+# Runs on every push and pull request. It only checks the files; it never changes them.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check capes_data.json and the page files
+        run: python3 .github/scripts/validate_data.py
+      - name: Check JavaScript syntax
+        run: node --check app.js

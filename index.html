@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Browse CAPES journal and conference classifications by research area." />
   <title>CAPES Metrics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D6A93E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%2314171c'%3EA1%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -23,12 +23,19 @@
     <section class="stat-grid" aria-label="Dataset summary">
       <article class="stat-card"><div id="journal-count" class="num">—</div><div class="lbl">Journals</div></article>
       <article class="stat-card"><div id="conference-count" class="num">—</div><div class="lbl">Conferences</div></article>
-      <article class="stat-card"><div id="area-count" class="num">—</div><div class="lbl">Research areas</div></article>
       <article class="stat-card"><div id="a1-count" class="num">—</div><div class="lbl">A1 entries</div></article>
+      <article class="stat-card"><div id="phd-count" class="num">—</div><div class="lbl">Count for PhD</div></article>
     </section>
 
     <p id="data-meta" class="caption"></p>
-    <div id="status" class="status" role="status">Loading CAPES data…</div>
+    <aside class="group-rules" aria-label="Our group's rules">
+      <strong>What counts for our group</strong> (full papers only; workshops do not count):
+      <span class="lvl lvl-yes">PhD</span> journals A1–A2 and conferences A1 ·
+      <span class="lvl lvl-yes">MSc</span> journals A1–A2 and conferences A1–A2 ·
+      <span class="lvl lvl-case">MSc?</span> journals and conferences A3, case by case with your advisor. Always prefer journals.
+      Click a row to see how its estrato was computed.
+    </aside>
+    <div id="status" class="status" role="status">Loading the list of venues…</div>
 
     <nav class="tabs" role="tablist" aria-label="CAPES sections">
       <button class="tab active" role="tab" aria-selected="true" aria-controls="journals-panel" data-tab="journals-panel">Journals</button>
@@ -42,20 +49,20 @@
         <input id="journal-search" type="search" placeholder="Name, ISSN or area — comma for multiple" aria-label="Search journals" />
 
         <div class="multi-select" id="journal-area-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox">
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter journals by area">
             <span class="multi-select-values"><span class="multi-select-placeholder">All areas</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
           <div class="multi-select-menu" hidden>
             <div class="multi-select-search-wrapper">
-              <input type="search" class="multi-select-search" placeholder="Search areas..." aria-label="Search journal areas" />
+              <input type="search" class="multi-select-search" placeholder="Search areas..." aria-label="Search journals areas" />
             </div>
             <div class="multi-select-options" role="listbox" aria-multiselectable="true"></div>
           </div>
         </div>
 
         <div class="multi-select" id="journal-estrato-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox">
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter journals by estrato">
             <span class="multi-select-values"><span class="multi-select-placeholder">All estratos</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
@@ -63,11 +70,41 @@
             <div class="multi-select-options" role="listbox" aria-multiselectable="true"></div>
           </div>
         </div>
+
+        <select id="journal-level" aria-label="Filter journals by level">
+          <option value="">Any level</option>
+          <option value="phd">Counts for PhD</option>
+          <option value="msc">Counts for MSc</option>
+          <option value="msc-case">MSc, incl. case by case</option>
+        </select>
+
+        <select id="journal-change" aria-label="Filter journals by change since the previous list">
+          <option value="">Any change</option>
+          <option value="up">Moved up</option>
+          <option value="down">Moved down</option>
+          <option value="added">Added to the list</option>
+        </select>
       </div>
-      <p id="journal-caption" class="caption"></p>
+      <div class="toolbar">
+        <div class="presets" id="journal-presets" role="group" aria-label="Area shortcuts"></div>
+        <div class="actions">
+          <button type="button" class="btn" data-action="clear" data-view="journal">Clear filters</button>
+          <button type="button" class="btn" data-action="copy-link" data-view="journal">Copy link</button>
+          <button type="button" class="btn" data-action="csv" data-view="journal">Download CSV</button>
+        </div>
+      </div>
+      <p id="journal-caption" class="caption" aria-live="polite"></p>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>Journal</th><th>ISSN</th><th>Scopus %</th><th>WoS %</th><th>Estrato</th><th>Areas</th><th>Scopus</th></tr></thead>
+        <table class="data-table">
+          <thead><tr>
+            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="name">Journal</button></th>
+            <th scope="col">ISSN</th>
+            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="percentile">Scopus %</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="percentile_wos">WoS %</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="estrato">Estrato</button></th>
+            <th scope="col">Counts for</th>
+            <th scope="col">Areas</th>
+          </tr></thead>
           <tbody id="journal-body"></tbody>
         </table>
       </div>
@@ -78,20 +115,20 @@
         <input id="conference-search" type="search" placeholder="Name, acronym or area — comma for multiple" aria-label="Search conferences" />
 
         <div class="multi-select" id="conference-area-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox">
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter conferences by area">
             <span class="multi-select-values"><span class="multi-select-placeholder">All areas</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
           <div class="multi-select-menu" hidden>
             <div class="multi-select-search-wrapper">
-              <input type="search" class="multi-select-search" placeholder="Search areas..." aria-label="Search conference areas" />
+              <input type="search" class="multi-select-search" placeholder="Search areas..." aria-label="Search conferences areas" />
             </div>
             <div class="multi-select-options" role="listbox" aria-multiselectable="true"></div>
           </div>
         </div>
 
         <div class="multi-select" id="conference-estrato-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox">
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter conferences by estrato">
             <span class="multi-select-values"><span class="multi-select-placeholder">All estratos</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
@@ -99,11 +136,43 @@
             <div class="multi-select-options" role="listbox" aria-multiselectable="true"></div>
           </div>
         </div>
+
+        <select id="conference-level" aria-label="Filter conferences by level">
+          <option value="">Any level</option>
+          <option value="phd">Counts for PhD</option>
+          <option value="msc">Counts for MSc</option>
+          <option value="msc-case">MSc, incl. case by case</option>
+        </select>
+
+        <select id="conference-change" aria-label="Filter conferences by change since the previous list">
+          <option value="">Any change</option>
+          <option value="up">Moved up</option>
+          <option value="down">Moved down</option>
+          <option value="added">Added to the list</option>
+        </select>
       </div>
-      <p id="conference-caption" class="caption"></p>
+      <div class="toolbar">
+        <div class="presets" id="conference-presets" role="group" aria-label="Area shortcuts"></div>
+        <div class="actions">
+          <button type="button" class="btn" data-action="clear" data-view="conference">Clear filters</button>
+          <button type="button" class="btn" data-action="copy-link" data-view="conference">Copy link</button>
+          <button type="button" class="btn" data-action="csv" data-view="conference">Download CSV</button>
+        </div>
+      </div>
+      <p id="conference-caption" class="caption" aria-live="polite"></p>
+      <p class="caption">Deadlines come from the previous list and most are out of date: confirm them on the conference website.</p>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>Acronym</th><th>Conference</th><th>h5</th><th>CE-SBC</th><th>Estrato</th><th>Areas</th><th>Submission</th><th>Event</th></tr></thead>
+        <table class="data-table">
+          <thead><tr>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="sigla">Acronym</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="name">Conference</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="h5">h5</button></th>
+            <th scope="col">CE-SBC</th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="estrato">Estrato</button></th>
+            <th scope="col">Counts for</th>
+            <th scope="col">Areas</th>
+            <th scope="col">Deadlines</th>
+          </tr></thead>
           <tbody id="conference-body"></tbody>
         </table>
       </div>
@@ -111,12 +180,13 @@
 
     <section id="overview-panel" class="tab-panel" role="tabpanel" hidden>
       <h2>Estrato distribution</h2>
+      <p id="chart-status" class="caption" role="status"></p>
       <div class="chart-grid"><div id="journal-distribution" class="chart"></div><div id="conference-distribution" class="chart"></div></div>
       <h2>Coverage by research area</h2>
       <div class="chart-grid"><div id="journal-areas" class="chart"></div><div id="conference-areas" class="chart"></div></div>
       <article class="explanation">
         <h2>How estratos are assigned</h2>
-        <p>Rules from the CAPES <em>Documento de Área 02 — Computação</em>, cycle 2025–2028 (section 2.2). For <strong>journals</strong>, the estrato comes from the <strong>higher</strong> of the Scopus (CiteScore) and Web of Science (JIF) percentiles, using the best subject category, in eight equal bands (A1 ≥ 87.5, A2 ≥ 75, A3 ≥ 62.5, A4 ≥ 50, A5 ≥ 37.5, A6 ≥ 25, A7 ≥ 12.5, A8 &lt; 12.5). SBC journals may move up to two levels at the committee's discretion (shown as “SBC ↑”). For <strong>conferences</strong>, the estrato comes from the Google Scholar h5-index (A1 ≥ 35, A2 ≥ 25, A3 ≥ 20, A4 ≥ 15, A5 ≥ 12, A6 ≥ 9, A7 ≥ 6, A8 &gt; 0), then the SBC Special Committees' rating: Top10 +2 levels, Top20 +1, relevant unchanged, with the qualitative gain capped at A3. Without h5, “Top” events get A7 and “relevant” ones A8; events with neither are not considered (NC). Traditional SBC events get at least A4 (≥ 20 editions) or A5 (≥ 10). When a conference publishes its full papers in a journal (e.g. Eurographics → CGF, IEEE VIS → TVCG, SIGGRAPH → TOG), the higher of the two is shown, following our group's rule. Tags: <em>new</em> = added in Dec 2026; <em>changed</em> = different from the previous list; <em>unverified</em> / <em>check</em> = data could not be confirmed, check before relying on it. In this cycle CAPES no longer publishes a per-venue list, so these are estimates recomputed yearly. <strong>This list keeps only venues rated A1–A4</strong> (our group's cut): venues without a CAPES metric or rated A5–A8 were removed.</p>
+        <p>Rules from the CAPES <em>Documento de Área 02 — Computação</em>, cycle 2025–2028 (section 2.2). For <strong>journals</strong>, the estrato comes from the <strong>higher</strong> of the Scopus (CiteScore) and Web of Science (JIF) percentiles, using the best subject category, in eight equal bands (A1 ≥ 87.5, A2 ≥ 75, A3 ≥ 62.5, A4 ≥ 50, A5 ≥ 37.5, A6 ≥ 25, A7 ≥ 12.5, A8 &lt; 12.5). SBC journals may move up to two levels at the committee's discretion (shown as “SBC ↑”). For <strong>conferences</strong>, the estrato comes from the Google Scholar h5-index (A1 ≥ 35, A2 ≥ 25, A3 ≥ 20, A4 ≥ 15, A5 ≥ 12, A6 ≥ 9, A7 ≥ 6, A8 &gt; 0), then the SBC Special Committees' rating: Top10 +2 levels, Top20 +1, relevant unchanged, with the qualitative gain capped at A3. Without h5, “Top” events get A7 and “relevant” ones A8; events with neither are not considered (NC). Traditional SBC events get at least A4 (≥ 20 editions) or A5 (≥ 10). When a conference publishes its full papers in a journal (e.g. Eurographics → CGF, IEEE VIS → TVCG, SIGGRAPH → TOG), the higher of the two is shown, following our group's rule. Tags: <em>↑ / ↓</em> = moved up or down since the previous list; <em>added</em> = added to the list in Dec 2026 (not necessarily new at CAPES); <em>unverified</em> / <em>check</em> = data could not be confirmed, check before relying on it. In this cycle CAPES no longer publishes a per-venue list, so these are estimates recomputed yearly. <strong>This list keeps only venues rated A1–A4</strong> (our group's cut): venues without a CAPES metric or rated A5–A8 were removed.</p>
       </article>
     </section>
 
@@ -194,6 +264,10 @@
       </section>
       <p class="caption">Procedure 2 guide · Computer Science 2025–2028, based on the supplied material. Classifications in the site's tables reflect the available dataset.</p>
     </section>
+    <footer class="site-footer">
+      <p>Unofficial estimate following the rules of the CAPES <em>Documento de Área 02 — Computação</em> (2025–2028). The final classification is the CAPES committee's. The list is recomputed every August.</p>
+      <p>Missing a venue or found an error? <a id="suggest-link" href="https://github.com/yiselisr-crypto/Plataforma-capes/issues/new?template=suggest-venue.yml" target="_blank" rel="noopener noreferrer">Suggest a venue or correction ↗</a> (needs a free GitHub account).</p>
+    </footer>
   </main>
 </body>
 </html>

@@ -1,0 +1,48 @@
+name: Suggest a venue or a correction
+description: A journal or conference is missing from the list, or one of its values looks wrong.
+title: "[Venue] "
+labels: ["venue suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The list only keeps venues estimated at **A1–A4**, using the CAPES rules for Computer Science (2025–2028).
+        It is recomputed every August, so a suggestion may only show up in the next update.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - Missing journal
+        - Missing conference
+        - A value looks wrong (estrato, percentile, h5, area, deadline)
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue name
+      description: Full name, plus the acronym for conferences.
+      placeholder: "e.g. International Conference on Learning Representations (ICLR)"
+    validations:
+      required: true
+  - type: input
+    id: ids
+    attributes:
+      label: ISSN (journals) or Google Scholar Metrics page (conferences)
+      placeholder: "e.g. 0162-8828, or a link to scholar.google.com/citations?view_op=top_venues…"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link to the Scopus source page (percentile) or Google Scholar Metrics (h5), and what you think the value should be.
+  - type: input
+    id: area
+    attributes:
+      label: Research area
+      placeholder: "e.g. NLP, computer vision, graphics, health applications"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: For example, if the conference publishes its full papers in a journal (like Eurographics in CGF).
