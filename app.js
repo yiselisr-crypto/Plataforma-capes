@@ -73,6 +73,8 @@ const today = new Date();
 
 function levelOf(row, kind) {
   if (kind === 'conference' && row.workshop) return { phd: false, msc: 'no', workshop: true };
+  // sem_selo: revista fora dos critérios do grupo por práticas editoriais (definido em ajustes-manuais.csv)
+  if (row.sem_selo) return { phd: false, msc: 'no', workshop: false, semSelo: true };
   const rules = GROUP_RULES[kind];
   let msc = 'no';
   if (rules.msc.includes(row.estrato)) msc = 'yes';
@@ -305,6 +307,7 @@ function badge(estrato) {
 
 function levelBadges(row) {
   if (row.level.workshop) return '<span class="lvl lvl-no" title="Workshops não contam para o nosso grupo">workshop</span>';
+  if (row.level.semSelo) return '<span class="lvl lvl-no" title="Fora dos critérios do grupo por práticas editoriais: veja os alertas">fora do grupo</span>';
   const out = [];
   if (row.level.phd) out.push('<span class="lvl lvl-phd" title="Conta para doutorado">Doutorado</span>');
   if (row.level.msc === 'yes') out.push('<span class="lvl lvl-msc" title="Conta para mestrado">Mestrado</span>');

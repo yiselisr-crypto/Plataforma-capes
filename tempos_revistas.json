@@ -1752,6 +1752,28 @@
    "retrieved": "2026-12-02",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 103 dias até a decisão após a revisão."
+  },
+  "2666-8270": {
+   "days": 1,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/machine-learning-with-applications/about/insights",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 38 dias até a decisão após a revisão e 89 dias até o aceite."
+  },
+  "2667-3053": {
+   "days": 2,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/intelligent-systems-with-applications/about/insights",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 50 dias até a decisão após a revisão e 133 dias até o aceite."
   }
  }
 }
