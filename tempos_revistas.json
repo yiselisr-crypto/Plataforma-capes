@@ -1753,27 +1753,446 @@
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 103 dias até a decisão após a revisão."
   },
-  "2666-8270": {
-   "days": 1,
-   "stat": null,
-   "metric": "Submission to first decision",
-   "source": "Elsevier",
-   "url": "https://www.sciencedirect.com/journal/machine-learning-with-applications/about/insights",
+  "2169-3277": {
+   "days": 25,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tpmr20/about-this-journal",
    "period": null,
    "retrieved": "2026-12-02",
-   "status": "confirmado",
-   "note": "Para artigos que vão para revisão, a editora informa 38 dias até a decisão após a revisão e 89 dias até o aceite."
+   "status": "confirmado"
   },
-  "2667-3053": {
+  "0020-7543": {
+   "days": 3,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tprs20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0160-5682": {
+   "days": 17,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tjor20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0883-9514": {
    "days": 2,
-   "stat": null,
-   "metric": "Submission to first decision",
-   "source": "Elsevier",
-   "url": "https://www.sciencedirect.com/journal/intelligent-systems-with-applications/about/insights",
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/uaai20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1206-212X": {
+   "days": 2,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tjca20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2168-1163": {
+   "days": 43,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tciv20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0952-813X": {
+   "days": 9,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/teta20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1061-8600": {
+   "days": 15,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/ucgs20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0304-3797": {
+   "days": 2,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/ceee20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0305-215X": {
+   "days": 4,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/geno20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1042-9247": {
+   "days": 5,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/uemj20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0196-9722": {
+   "days": 2,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/ucbs20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1532-5008": {
+   "days": 801,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/uemp20/about-this-journal",
    "period": null,
    "retrieved": "2026-12-02",
    "status": "confirmado",
-   "note": "Para artigos que vão para revisão, a editora informa 50 dias até a decisão após a revisão e 133 dias até o aceite."
+   "note": "Valor publicado pela editora, bem acima dos outros periódicos; pode ser erro na página. Confira antes de usar."
+  },
+  "1751-7575": {
+   "days": 104,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/teis20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0020-7721": {
+   "days": 8,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tsys20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1246-0125": {
+   "days": 3,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tjds20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0308-1079": {
+   "days": 3,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/ggen20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0958-8221": {
+   "days": 44,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/ncal20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1049-4820": {
+   "days": 12,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/nile20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1365-8816": {
+   "days": 1,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tgis20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1994-2060": {
+   "days": 8,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tcfm20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1044-7318": {
+   "days": 42,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/hihc20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1547-2450": {
+   "days": 10,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/gits20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0951-192X": {
+   "days": 15,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tcim20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0228-6203": {
+   "days": 34,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tjms20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2096-4471": {
+   "days": 8,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tbed20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1947-5683": {
+   "days": 58,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tagi20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1753-8947": {
+   "days": 41,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tjde20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1940-1493": {
+   "days": 3,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tbps20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2308-0477": {
+   "days": 75,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tsma20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1040-7790": {
+   "days": 73,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/unhb20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1747-7778": {
+   "days": 6,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tjsm20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1750-8975": {
+   "days": 5,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tibi20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0163-0563": {
+   "days": 102,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/lnfa20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1025-5842": {
+   "days": 3,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/gcmb20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1387-5868": {
+   "days": 3,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/hscc20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0892-7022": {
+   "days": 8,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/gmos20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1947-9832": {
+   "days": 13,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tidf20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2047-6965": {
+   "days": 28,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/thss20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0169-1864": {
+   "days": 10,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tadr20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0020-7160": {
+   "days": 71,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/gcom20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1368-2199": {
+   "days": 4,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/yims20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1091-9392": {
+   "days": 15,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/hoce20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1361-4568": {
+   "days": 184,
+   "stat": "média",
+   "metric": "Average number of days from submission to first decision",
+   "source": "Taylor & Francis",
+   "url": "https://www.tandfonline.com/journals/tham20/about-this-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
   }
  }
 }
