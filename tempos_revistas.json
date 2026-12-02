@@ -2982,6 +2982,116 @@
    "retrieved": "2026-12-02",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 57 dias até a decisão após a revisão."
+  },
+  "1474-0346": {
+   "days": 4,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/advanced-engineering-informatics",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 49 dias até a decisão após a revisão."
+  },
+  "1574-9541": {
+   "days": 1,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/ecological-informatics",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 42 dias até a decisão após a revisão."
+  },
+  "0010-4825": {
+   "days": 5,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/computers-in-biology-and-medicine",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 56 dias até a decisão após a revisão."
+  },
+  "1746-8094": {
+   "days": 10,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/biomedical-signal-processing-and-control",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 66 dias até a decisão após a revisão."
+  },
+  "2210-6502": {
+   "days": 3,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/swarm-and-evolutionary-computation",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 45 dias até a decisão após a revisão."
+  },
+  "2097-0242": {
+   "days": 3,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/biomimetic-intelligence-and-robotics",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 33 dias até a decisão após a revisão."
+  },
+  "0266-352X": {
+   "days": 2,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/computers-and-geotechnics",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 38 dias até a decisão após a revisão."
+  },
+  "0925-2312": {
+   "days": 8,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/neurocomputing",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 62 dias até a decisão após a revisão."
+  },
+  "2667-3185": {
+   "days": 1,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/artificial-intelligence-in-the-life-sciences",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 26 dias até a decisão após a revisão."
+  },
+  "1532-0464": {
+   "days": 2,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/journal-of-biomedical-informatics",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 49 dias até a decisão após a revisão."
   }
  }
 }
