@@ -1,0 +1,65 @@
+name: Update open access and APC agreements
+
+# Twice a year (and on demand, from the Actions tab), rebuilds acesso_aberto.json: whether each
+# journal is open access and whether a CAPES agreement waives the publication fee for PUC-Rio.
+# It downloads the QualisComp base, OpenAlex and the official agreement lists; anything that fails
+# to download is skipped and reported. It commits only if something changed, and opens an issue
+# when an agreement is about to end, has ended, or a list could not be read.
+on:
+  schedule:
+    - cron: '37 10 1 2 *'    # 1 February, 10:37 UTC
+    - cron: '37 10 15 8 *'   # 15 August, after the yearly CiteScore/Scholar/QualisComp updates
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency:
+  group: acesso-aberto
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rebuild acesso_aberto.json
+        run: |
+          cp acesso_aberto.json /tmp/aa-old.json 2>/dev/null || echo '{}' > /tmp/aa-old.json
+          python3 .github/scripts/atualizar_acesso_aberto.py --dados capes_data.json --saida acesso_aberto.json --baixar --relatorio /tmp/relatorio-acesso-aberto.md
+          cat /tmp/relatorio-acesso-aberto.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate
+        run: python3 .github/scripts/validate_data.py
+      - name: Commit if something changed
+        id: commit
+        run: |
+          changed=$(python3 -c "import json; a=json.load(open('/tmp/aa-old.json')).get('revistas'); b=json.load(open('acesso_aberto.json'))['revistas']; print('yes' if a != b else 'no')")
+          if [ "$changed" = "no" ]; then
+            echo "Open access data unchanged; nothing to commit."
+            git checkout -- acesso_aberto.json 2>/dev/null || true
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add acesso_aberto.json
+          git commit -m "Atualiza acesso aberto e acordos de isenção (automático)"
+          git push
+          echo "pushed=yes" >> "$GITHUB_OUTPUT"
+      - name: Publish the site
+        if: steps.commit.outputs.pushed == 'yes'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Open an issue if something needs a person
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! grep -q "⚠" /tmp/relatorio-acesso-aberto.md; then exit 0; fi
+          title="Revisar acordos de acesso aberto ($(date +%Y-%m))"
+          if gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length' | grep -qv '^0$'; then exit 0; fi
+          gh issue create --title "$title" --body-file /tmp/relatorio-acesso-aberto.md

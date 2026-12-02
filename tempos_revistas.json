@@ -1,0 +1,1531 @@
+{
+ "meta": {
+  "generated": "2026-12-02",
+  "note": "Tempo até a 1ª decisão (inclui rejeição sem revisão), como informado pela editora no site do periódico. status: confirmado = número publicado pela editora; estimado = outra fonte ou cálculo."
+ },
+ "revistas": {
+  "1109-2858": {
+   "days": 57,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12351",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1420-0597": {
+   "days": 22,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10596",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2190-0558": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13202",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2662-2556": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/43069",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0924-669X": {
+   "days": 45,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10489",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1874-8961": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11004",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0022-3239": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10957",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0926-6003": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10589",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0932-8092": {
+   "days": 30,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/138",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0941-0643": {
+   "days": 14,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/521",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2238-3603": {
+   "days": 16,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40314",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0095-4616": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/245",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0920-5691": {
+   "days": 37,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11263",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1343-8875": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12650",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0924-9907": {
+   "days": 18,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10851",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1861-8200": {
+   "days": 2,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11554",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0178-2789": {
+   "days": 3,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/371",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1939-8018": {
+   "days": 29,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11265",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1863-1703": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11760",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0269-2821": {
+   "days": 12,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10462",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0924-8463": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10506",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1560-4292": {
+   "days": 53,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40593",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1864-5909": {
+   "days": 17,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12065",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2199-4668": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40860",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1875-6891": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/44196",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0885-6125": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10994",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1868-8071": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13042",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2192-6352": {
+   "days": 62,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13748",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0925-9902": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10844",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1012-2443": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10472",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1574-020X": {
+   "days": 36,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10579",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0179-5376": {
+   "days": 19,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/454",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1435-5930": {
+   "days": 22,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10109",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0177-0667": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/366",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1134-3060": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11831",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2363-7005": {
+   "days": 25,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12599",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0928-8910": {
+   "days": 16,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10515",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1382-3256": {
+   "days": 24,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10664",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2193-567X": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13369",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1614-5046": {
+   "days": 42,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11334",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2364-1185": {
+   "days": 26,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41019",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0090-6964": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10439",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1609-0985": {
+   "days": 20,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40846",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0947-3602": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/766",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1678-5878": {
+   "days": 15,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40430",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0948-7921": {
+   "days": 23,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/202",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0140-0118": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11517",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2190-8508": {
+   "days": 23,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13389",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0256-7040": {
+   "days": 42,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/381",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1387-3326": {
+   "days": 34,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10796",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2363-6203": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40808",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1387-2532": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10458",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2199-4536": {
+   "days": 20,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40747",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0148-5598": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10916",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1562-2479": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40815",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0278-081X": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/34",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0923-6082": {
+   "days": 114,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11045",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1064-7570": {
+   "days": 31,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10922",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1619-1366": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10270",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2195-3880": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40313",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2192-113X": {
+   "days": 40,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13677",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0942-4962": {
+   "days": 41,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/530",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0219-1377": {
+   "days": 12,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10115",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1018-4864": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11235",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0922-6443": {
+   "days": 21,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11241",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0925-1022": {
+   "days": 3,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10623",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0956-5515": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10845",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0929-5593": {
+   "days": 3,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10514",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1868-5137": {
+   "days": 19,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12652",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1568-4539": {
+   "days": 2,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10700",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2198-4018": {
+   "days": 3,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40708",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1866-9956": {
+   "days": 22,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12559",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2211-1662": {
+   "days": 24,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10758",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1359-4338": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10055",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2667-1336": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/44230",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2192-6611": {
+   "days": 31,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13735",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2096-496X": {
+   "days": 12,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/42492",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2097-3330": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/44267",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1758-2946": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13321",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1380-7501": {
+   "days": 34,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11042",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2332-8886": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/42234",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1432-7643": {
+   "days": 275,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/500",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1472-6947": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12911",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1861-2776": {
+   "days": 17,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11370",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1471-2105": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12859",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1386-7857": {
+   "days": 25,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10586",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2730-616X": {
+   "days": 31,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/43684",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2509-498X": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41666",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2047-2501": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13755",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0288-3635": {
+   "days": 107,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/354",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2524-4906": {
+   "days": 27,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/42484",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2948-2933": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10278",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0010-485X": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/607",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1756-0381": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13040",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1871-4080": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11571",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2263-8733": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11416",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0920-8542": {
+   "days": 38,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11227",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2097-0943": {
+   "days": 14,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/43503",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2731-0809": {
+   "days": 16,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/44163",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0885-7474": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10915",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1381-2416": {
+   "days": 54,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10772",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2213-7467": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40323",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2193-1127": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13688",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1861-6410": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11548",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2662-995X": {
+   "days": 96,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/42979",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1865-9284": {
+   "days": 16,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12293",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2731-6963": {
+   "days": 22,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/44212",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2153-0785": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13235",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0932-4194": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/498",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2523-8906": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41965",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2730-5716": {
+   "days": 31,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/43670",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2511-2481": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41884",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2509-9515": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41701",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0925-8531": {
+   "days": 20,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10849",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1661-8270": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11786",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1935-3812": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11721",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2366-5971": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41315",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "3091-4507": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13634",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1539-2791": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12021",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2041-1480": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13326",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1783-7677": {
+   "days": 32,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12193",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0920-654X": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10822",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2365-6271": {
+   "days": 26,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/41205",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1476-072X": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/12942",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1610-2940": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/894",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1619-4500": {
+   "days": 14,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10288",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2524-4922": {
+   "days": 20,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/42514",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1863-2386": {
+   "days": 15,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11761",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2228-6179": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/40998",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2948-1953": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/44295",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2520-8438": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/42044",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1567-7818": {
+   "days": 28,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11047",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0006-3835": {
+   "days": 16,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10543",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0178-2770": {
+   "days": 6,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/446",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1348-8503": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13177",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0168-7433": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10817",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2192-6662": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13721",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0960-3174": {
+   "days": 3,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/11222",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0925-9724": {
+   "days": 17,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10606",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1433-2833": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10032",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0933-1875": {
+   "days": 18,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/13218",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0897-1889": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature, título sucessor",
+   "url": "https://link.springer.com/journal/10278",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "estimado",
+   "note": "O periódico mudou de nome e de ISSN; o número é o publicado para o título atual, Journal of Imaging Informatics in Medicine."
+  },
+  "0921-0296": {
+   "days": 12,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "url": "https://link.springer.com/journal/10846",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2510-2044": {
+   "days": 7,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature, título sucessor",
+   "url": "https://link.springer.com/journal/41781",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "estimado",
+   "note": "O periódico mudou de nome e de ISSN; o número é o publicado para o título atual, EPJ Research Infrastructures."
+  },
+  "1687-5176": {
+   "days": 171,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature, título sucessor",
+   "url": "https://link.springer.com/journal/13640",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "estimado",
+   "note": "O periódico mudou de nome e de ISSN; o número é o publicado para o título atual, Journal on Image and Video Processing."
+  },
+  "2522-5839": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first editorial decision (median days)",
+   "source": "Springer Nature (nature.com)",
+   "url": "https://www.nature.com/natmachintell/journal-impact",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2157-846X": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "Submission to first editorial decision (median days)",
+   "source": "Springer Nature (nature.com)",
+   "url": "https://www.nature.com/natbiomedeng/journal-impact",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2662-8457": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first editorial decision (median days)",
+   "source": "Springer Nature (nature.com)",
+   "url": "https://www.nature.com/natcomputsci/journal-impact",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2398-6352": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "Submission to first editorial decision (median days)",
+   "source": "Springer Nature (nature.com)",
+   "url": "https://www.nature.com/npjdigitalmed/journal-impact",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2057-3960": {
+   "days": 14,
+   "stat": "mediana",
+   "metric": "Submission to first editorial decision (median days)",
+   "source": "Springer Nature (nature.com)",
+   "url": "https://www.nature.com/npjcompumats/journal-impact",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2056-6387": {
+   "days": 20,
+   "stat": "mediana",
+   "metric": "Submission to first editorial decision (median days)",
+   "source": "Springer Nature (nature.com)",
+   "url": "https://www.nature.com/npjqi/journal-impact",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1424-8220": {
+   "days": 17.8,
+   "stat": "mediana",
+   "metric": "First decision",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/sensors",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  }
+ }
+}

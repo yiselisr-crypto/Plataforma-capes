@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Browse CAPES journal and conference classifications by research area." />
-  <title>CAPES Metrics</title>
+  <meta name="description" content="Classificação CAPES estimada de periódicos e conferências, por área de pesquisa." />
+  <title>Métricas CAPES</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D6A93E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%2314171c'%3EA1%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,55 +15,41 @@
 <body>
   <main class="container">
     <header class="masthead">
-      <div class="eyebrow">Procedure 2 · Computer Science 2025–2028</div>
-      <h1>CAPES Metrics</h1>
-      <p class="sub">QUALIS classification of scientific journals and conferences, by research area.</p>
+      <div class="eyebrow">Procedimento 2 · Computação 2025–2028</div>
+      <h1>Métricas CAPES</h1>
+      <p class="sub">Classificação Qualis estimada de periódicos e conferências, por área de pesquisa.</p>
     </header>
 
-    <section class="stat-grid" aria-label="Dataset summary">
-      <article class="stat-card"><div id="journal-count" class="num">—</div><div class="lbl">Journals</div></article>
-      <article class="stat-card"><div id="conference-count" class="num">—</div><div class="lbl">Conferences</div></article>
-      <article class="stat-card"><div id="a1-count" class="num">—</div><div class="lbl">A1 entries</div></article>
-      <article class="stat-card"><div id="phd-count" class="num">—</div><div class="lbl">Count for PhD</div></article>
-    </section>
-
     <p id="data-meta" class="caption"></p>
-    <aside class="group-rules" aria-label="Our group's rules">
-      <strong>What counts for our group</strong> (full papers only; workshops do not count):
-      <span class="lvl lvl-yes">PhD</span> journals A1–A2 and conferences A1 ·
-      <span class="lvl lvl-yes">MSc</span> journals A1–A2 and conferences A1–A2 ·
-      <span class="lvl lvl-case">MSc?</span> journals and conferences A3, case by case with your advisor. Always prefer journals.
-      Click a row to see how its estrato was computed.
-    </aside>
-    <div id="status" class="status" role="status">Loading the list of venues…</div>
+    <div id="status" class="status" role="status">Carregando a lista de veículos…</div>
 
-    <nav class="tabs" role="tablist" aria-label="CAPES sections">
-      <button class="tab active" role="tab" aria-selected="true" aria-controls="journals-panel" data-tab="journals-panel">Journals</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="conferences-panel" data-tab="conferences-panel">Conferences</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="overview-panel" data-tab="overview-panel">Overview</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="flowcharts-panel" data-tab="flowcharts-panel">Flowcharts</button>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="journals-panel" data-tab="journals-panel">Periódicos</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="conferences-panel" data-tab="conferences-panel">Conferências</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="overview-panel" data-tab="overview-panel">Visão geral</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="flowcharts-panel" data-tab="flowcharts-panel">Fluxogramas</button>
     </nav>
 
     <section id="journals-panel" class="tab-panel active" role="tabpanel">
       <div class="filter-grid">
-        <input id="journal-search" type="search" placeholder="Name, ISSN or area — comma for multiple" aria-label="Search journals" />
+        <input id="journal-search" type="search" placeholder="Nome, ISSN ou área (vírgula: vários)" aria-label="Buscar periódicos" />
 
         <div class="multi-select" id="journal-area-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter journals by area">
-            <span class="multi-select-values"><span class="multi-select-placeholder">All areas</span></span>
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filtrar periódicos por área">
+            <span class="multi-select-values"><span class="multi-select-placeholder">Todas as áreas</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
           <div class="multi-select-menu" hidden>
             <div class="multi-select-search-wrapper">
-              <input type="search" class="multi-select-search" placeholder="Search areas..." aria-label="Search journals areas" />
+              <input type="search" class="multi-select-search" placeholder="Buscar áreas..." aria-label="Buscar áreas de periódicos" />
             </div>
             <div class="multi-select-options" role="listbox" aria-multiselectable="true"></div>
           </div>
         </div>
 
         <div class="multi-select" id="journal-estrato-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter journals by estrato">
-            <span class="multi-select-values"><span class="multi-select-placeholder">All estratos</span></span>
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filtrar periódicos por estrato">
+            <span class="multi-select-values"><span class="multi-select-placeholder">Todos os estratos</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
           <div class="multi-select-menu" hidden>
@@ -71,39 +57,60 @@
           </div>
         </div>
 
-        <select id="journal-level" aria-label="Filter journals by level">
-          <option value="">Any level</option>
-          <option value="phd">Counts for PhD</option>
-          <option value="msc">Counts for MSc</option>
-          <option value="msc-case">MSc, incl. case by case</option>
+        <select id="journal-level" aria-label="Filtrar periódicos por nível">
+          <option value="">Nível: todos</option>
+          <option value="phd">Conta para doutorado</option>
+          <option value="msc">Conta para mestrado</option>
+          <option value="msc-case">Mestrado, incluindo caso a caso</option>
         </select>
 
-        <select id="journal-change" aria-label="Filter journals by change since the previous list">
-          <option value="">Any change</option>
-          <option value="up">Moved up</option>
-          <option value="down">Moved down</option>
-          <option value="added">Added to the list</option>
+        <select id="journal-change" aria-label="Filtrar periódicos por mudança desde a lista anterior">
+          <option value="">Mudança: todas</option>
+          <option value="up">Subiu</option>
+          <option value="down">Caiu</option>
+          <option value="added">Entrou na lista</option>
+        </select>
+
+        <select id="journal-response" aria-label="Filtrar periódicos pelo tempo até a primeira resposta">
+          <option value="">1ª resposta: todas</option>
+          <option value="30">1ª resposta em até 30 dias</option>
+          <option value="60">Em até 60 dias</option>
+          <option value="90">Em até 90 dias</option>
+          <option value="known">Com tempo informado</option>
+          <option value="none">Sem tempo informado</option>
+        </select>
+
+        <select id="journal-access" aria-label="Filtrar periódicos por acesso aberto e isenção de taxa">
+          <option value="">Acesso aberto: todos</option>
+          <option value="free">Aberto sem custo para a PUC</option>
+          <option value="waiver">Com isenção da CAPES (aberto ou híbrido)</option>
+          <option value="open">Totalmente aberto</option>
+          <option value="open-fee">Totalmente aberto, pode cobrar taxa</option>
+          <option value="not-open">Não totalmente aberto</option>
+          <option value="check">A conferir</option>
         </select>
       </div>
       <div class="toolbar">
-        <div class="presets" id="journal-presets" role="group" aria-label="Area shortcuts"></div>
+        <div class="presets" id="journal-presets" role="group" aria-label="Atalhos de área"></div>
         <div class="actions">
-          <button type="button" class="btn" data-action="clear" data-view="journal">Clear filters</button>
-          <button type="button" class="btn" data-action="copy-link" data-view="journal">Copy link</button>
-          <button type="button" class="btn" data-action="csv" data-view="journal">Download CSV</button>
+          <button type="button" class="btn" data-action="clear" data-view="journal">Limpar filtros</button>
+          <button type="button" class="btn" data-action="copy-link" data-view="journal">Copiar link</button>
+          <button type="button" class="btn" data-action="csv" data-view="journal">Baixar CSV</button>
         </div>
       </div>
       <p id="journal-caption" class="caption" aria-live="polite"></p>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr>
-            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="name">Journal</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="name">Periódico</button></th>
             <th scope="col">ISSN</th>
             <th scope="col"><button type="button" class="sort" data-view="journal" data-key="percentile">Scopus %</button></th>
             <th scope="col"><button type="button" class="sort" data-view="journal" data-key="percentile_wos">WoS %</button></th>
             <th scope="col"><button type="button" class="sort" data-view="journal" data-key="estrato">Estrato</button></th>
-            <th scope="col">Counts for</th>
-            <th scope="col">Areas</th>
+            <th scope="col">Conta para</th>
+            <th scope="col">Áreas</th>
+            <th scope="col">Acesso aberto</th>
+            <th scope="col"><button type="button" class="sort" data-view="journal" data-key="response">1ª resposta</button></th>
           </tr></thead>
           <tbody id="journal-body"></tbody>
         </table>
@@ -112,24 +119,24 @@
 
     <section id="conferences-panel" class="tab-panel" role="tabpanel" hidden>
       <div class="filter-grid">
-        <input id="conference-search" type="search" placeholder="Name, acronym or area (comma: several)" aria-label="Search conferences" />
+        <input id="conference-search" type="search" placeholder="Nome, sigla ou área (vírgula: vários)" aria-label="Buscar conferências" />
 
         <div class="multi-select" id="conference-area-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter conferences by area">
-            <span class="multi-select-values"><span class="multi-select-placeholder">All areas</span></span>
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filtrar conferências por área">
+            <span class="multi-select-values"><span class="multi-select-placeholder">Todas as áreas</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
           <div class="multi-select-menu" hidden>
             <div class="multi-select-search-wrapper">
-              <input type="search" class="multi-select-search" placeholder="Search areas..." aria-label="Search conferences areas" />
+              <input type="search" class="multi-select-search" placeholder="Buscar áreas..." aria-label="Buscar áreas de conferências" />
             </div>
             <div class="multi-select-options" role="listbox" aria-multiselectable="true"></div>
           </div>
         </div>
 
         <div class="multi-select" id="conference-estrato-filter">
-          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter conferences by estrato">
-            <span class="multi-select-values"><span class="multi-select-placeholder">All estratos</span></span>
+          <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filtrar conferências por estrato">
+            <span class="multi-select-values"><span class="multi-select-placeholder">Todos os estratos</span></span>
             <span class="multi-select-arrow" aria-hidden="true">⌄</span>
           </button>
           <div class="multi-select-menu" hidden>
@@ -137,50 +144,50 @@
           </div>
         </div>
 
-        <select id="conference-level" aria-label="Filter conferences by level">
-          <option value="">Any level</option>
-          <option value="phd">Counts for PhD</option>
-          <option value="msc">Counts for MSc</option>
-          <option value="msc-case">MSc, incl. case by case</option>
+        <select id="conference-level" aria-label="Filtrar conferências por nível">
+          <option value="">Nível: todos</option>
+          <option value="phd">Conta para doutorado</option>
+          <option value="msc">Conta para mestrado</option>
+          <option value="msc-case">Mestrado, incluindo caso a caso</option>
         </select>
 
-        <select id="conference-change" aria-label="Filter conferences by change since the previous list">
-          <option value="">Any change</option>
-          <option value="up">Moved up</option>
-          <option value="down">Moved down</option>
-          <option value="added">Added to the list</option>
+        <select id="conference-change" aria-label="Filtrar conferências por mudança desde a lista anterior">
+          <option value="">Mudança: todas</option>
+          <option value="up">Subiu</option>
+          <option value="down">Caiu</option>
+          <option value="added">Entrou na lista</option>
         </select>
 
-        <select id="conference-deadline" aria-label="Filter conferences by submission deadline">
-          <option value="">Any deadline</option>
-          <option value="30">Deadline in the next 30 days</option>
-          <option value="90">Next 90 days</option>
-          <option value="180">Next 6 months</option>
-          <option value="open">Any upcoming deadline</option>
-          <option value="none">No upcoming deadline</option>
+        <select id="conference-deadline" aria-label="Filtrar conferências pelo prazo de submissão">
+          <option value="">Prazo: todos</option>
+          <option value="30">Prazo nos próximos 30 dias</option>
+          <option value="90">Próximos 90 dias</option>
+          <option value="180">Próximos 6 meses</option>
+          <option value="open">Com prazo futuro</option>
+          <option value="confirmed">Só prazos confirmados</option>
+          <option value="none">Sem prazo</option>
         </select>
       </div>
       <div class="toolbar">
-        <div class="presets" id="conference-presets" role="group" aria-label="Area shortcuts"></div>
+        <div class="presets" id="conference-presets" role="group" aria-label="Atalhos de área"></div>
         <div class="actions">
-          <button type="button" class="btn" data-action="clear" data-view="conference">Clear filters</button>
-          <button type="button" class="btn" data-action="copy-link" data-view="conference">Copy link</button>
-          <button type="button" class="btn" data-action="csv" data-view="conference">Download CSV</button>
+          <button type="button" class="btn" data-action="clear" data-view="conference">Limpar filtros</button>
+          <button type="button" class="btn" data-action="copy-link" data-view="conference">Copiar link</button>
+          <button type="button" class="btn" data-action="csv" data-view="conference">Baixar CSV</button>
         </div>
       </div>
       <p id="conference-caption" class="caption" aria-live="polite"></p>
-      <p id="deadline-note" class="caption">Deadlines come from the previous list and most are out of date: confirm them on the conference website.</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr>
-            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="sigla">Acronym</button></th>
-            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="name">Conference</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="sigla">Sigla</button></th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="name">Conferência</button></th>
             <th scope="col"><button type="button" class="sort" data-view="conference" data-key="h5">h5</button></th>
             <th scope="col">CE-SBC</th>
             <th scope="col"><button type="button" class="sort" data-view="conference" data-key="estrato">Estrato</button></th>
-            <th scope="col">Counts for</th>
-            <th scope="col">Areas</th>
-            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="deadline">Next deadline</button></th>
+            <th scope="col">Conta para</th>
+            <th scope="col">Áreas</th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="deadline">Próximo prazo</button></th>
           </tr></thead>
           <tbody id="conference-body"></tbody>
         </table>
@@ -188,94 +195,94 @@
     </section>
 
     <section id="overview-panel" class="tab-panel" role="tabpanel" hidden>
-      <h2>Estrato distribution</h2>
+      <h2>Distribuição por estrato</h2>
       <p id="chart-status" class="caption" role="status"></p>
       <div class="chart-grid"><div id="journal-distribution" class="chart"></div><div id="conference-distribution" class="chart"></div></div>
-      <h2>Coverage by research area</h2>
+      <h2>Cobertura por área de pesquisa</h2>
       <div class="chart-grid"><div id="journal-areas" class="chart"></div><div id="conference-areas" class="chart"></div></div>
       <article class="explanation">
-        <h2>How estratos are assigned</h2>
-        <p>Rules from the CAPES <em>Documento de Área 02 — Computação</em>, cycle 2025–2028 (section 2.2). For <strong>journals</strong>, the estrato comes from the <strong>higher</strong> of the Scopus (CiteScore) and Web of Science (JIF) percentiles, using the best subject category, in eight equal bands (A1 ≥ 87.5, A2 ≥ 75, A3 ≥ 62.5, A4 ≥ 50, A5 ≥ 37.5, A6 ≥ 25, A7 ≥ 12.5, A8 &lt; 12.5). SBC journals may move up to two levels at the committee's discretion (shown as “SBC ↑”). For <strong>conferences</strong>, the estrato comes from the Google Scholar h5-index (A1 ≥ 35, A2 ≥ 25, A3 ≥ 20, A4 ≥ 15, A5 ≥ 12, A6 ≥ 9, A7 ≥ 6, A8 &gt; 0), then the SBC Special Committees' rating: Top10 +2 levels, Top20 +1, relevant unchanged, with the qualitative gain capped at A3. Without h5, “Top” events get A7 and “relevant” ones A8; events with neither are not considered (NC). Traditional SBC events get at least A4 (≥ 20 editions) or A5 (≥ 10). When a conference publishes its full papers in a journal (e.g. Eurographics → CGF, IEEE VIS → TVCG, SIGGRAPH → TOG), the higher of the two is shown, following our group's rule. Tags: <em>↑ / ↓</em> = moved up or down since the previous list; <em>added</em> = added to the list in Dec 2026 (not necessarily new at CAPES); <em>unverified</em> / <em>check</em> = data could not be confirmed, check before relying on it. In this cycle CAPES no longer publishes a per-venue list, so these are estimates recomputed yearly. <strong>This list keeps only venues rated A1–A4</strong> (our group's cut): venues without a CAPES metric or rated A5–A8 were removed.</p>
+        <h2>Como os estratos são atribuídos</h2>
+        <p>Regras do <em>Documento de Área 02 — Computação</em> da CAPES, ciclo 2025–2028 (seção 2.2). Para <strong>periódicos</strong>, o estrato vem do <strong>maior</strong> percentil entre Scopus (CiteScore) e Web of Science (JIF), na melhor categoria, em oito faixas iguais (A1 ≥ 87,5, A2 ≥ 75, A3 ≥ 62,5, A4 ≥ 50, A5 ≥ 37,5, A6 ≥ 25, A7 ≥ 12,5, A8 &lt; 12,5). Periódicos da SBC podem subir até dois níveis, por decisão da comissão (marcados com “SBC ↑”). Para <strong>conferências</strong>, o estrato vem do índice h5 do Google Scholar (A1 ≥ 35, A2 ≥ 25, A3 ≥ 20, A4 ≥ 15, A5 ≥ 12, A6 ≥ 9, A7 ≥ 6, A8 &gt; 0) e depois da indicação das Comissões Especiais da SBC: Top10 sobe 2 níveis, Top20 sobe 1, relevante mantém, com o ganho qualitativo limitado a A3. Sem h5, eventos “Top” ficam A7 e “relevantes” ficam A8; sem nenhum dos dois, o evento não é considerado (NC). Eventos tradicionais da SBC ficam no mínimo A4 (20 ou mais edições) ou A5 (10 ou mais). Quando a conferência publica os artigos completos num periódico (por exemplo, Eurographics → CGF, IEEE VIS → TVCG, SIGGRAPH → TOG), vale o maior dos dois, pela regra do nosso grupo. Marcas: <em>↑ / ↓</em> = subiu ou caiu desde a lista anterior; <em>entrou</em> = entrou na nossa lista em dez/2026 (não quer dizer que é novo na CAPES); <em>não verificado</em> / <em>conferir</em> = dado que não pôde ser confirmado, confira antes de usar. Neste ciclo a CAPES não publica lista por veículo, então os estratos são estimativas recalculadas todo ano. <strong>A lista guarda só veículos de A1 a A4</strong> (corte do grupo): o que ficou sem métrica da CAPES ou entre A5 e A8 saiu.</p>
       </article>
     </section>
 
-    <section id="flowcharts-panel" class="tab-panel flow-guide" role="tabpanel" aria-label="CAPES Flowcharts" lang="en" hidden>
+    <section id="flowcharts-panel" class="tab-panel flow-guide" role="tabpanel" aria-label="Fluxogramas CAPES" hidden>
       <header class="guide-heading">
-        <div class="eyebrow">Computer Science · Cycle 2025–2028</div>
-        <h2>CAPES Flowcharts</h2>
-        <p>Procedure 2: from collecting indicators to assigning a rating.</p>
+        <div class="eyebrow">Computação · Ciclo 2025–2028</div>
+        <h2>Fluxogramas CAPES</h2>
+        <p>Procedimento 2: da coleta dos indicadores à atribuição do conceito.</p>
       </header>
-      <nav class="guide-links" aria-label="Flowchart sections">
-        <a href="#flow-summary">Summary</a><a href="#flow-journals">Journals</a><a href="#flow-events">Conferences</a><a href="#flow-metrics">Metrics</a><a href="#flow-concept">Rating</a>
+      <nav class="guide-links" aria-label="Seções dos fluxogramas">
+        <a href="#flow-summary">Resumo</a><a href="#flow-journals">Periódicos</a><a href="#flow-events">Conferências</a><a href="#flow-metrics">Métricas</a><a href="#flow-concept">Conceito</a>
       </nav>
       <section id="flow-summary" class="guide-section">
-        <div class="eyebrow">01 / Summary</div><h2>The evaluation process</h2>
-        <p class="guide-intro">Indirect classification by publication venue + direct classification by the article's FWCI.</p>
-        <ol class="process-flow"><li><span>01</span>Collect indicators</li><li><span>02</span>Classify venues</li><li><span>03</span>Assign article tiers</li><li><span>04</span>Apply FWCI adjustment (5%)</li><li><span>05</span>Select 4N + M</li><li><span>06</span>Calculate metrics</li><li><span>07</span>Assign rating</li></ol>
+        <div class="eyebrow">01 / Resumo</div><h2>O processo de avaliação</h2>
+        <p class="guide-intro">Classificação indireta pelo veículo de publicação + classificação direta pelo FWCI do artigo.</p>
+        <ol class="process-flow"><li><span>01</span>Coletar indicadores</li><li><span>02</span>Classificar veículos</li><li><span>03</span>Atribuir estrato aos artigos</li><li><span>04</span>Ajuste por FWCI (5%)</li><li><span>05</span>Selecionar 4N + M</li><li><span>06</span>Calcular métricas</li><li><span>07</span>Atribuir conceito</li></ol>
         <div class="source-grid">
-          <article><h3>Scopus</h3><p>Journal percentiles</p></article>
-          <article><h3>Web of Science</h3><p>JCR / percentile</p></article>
-          <article><h3>Google Scholar</h3><p>Conference H5-index</p></article>
-          <article><h3>CE-SBC</h3><p>Top 10 and Top 20</p></article>
-          <article><h3>COPE</h3><p>Good editorial practices</p></article>
+          <article><h3>Scopus</h3><p>Percentis de periódicos</p></article>
+          <article><h3>Web of Science</h3><p>JCR / percentil</p></article>
+          <article><h3>Google Scholar</h3><p>Índice h5 de conferências</p></article>
+          <article><h3>CE-SBC</h3><p>Top 10 e Top 20</p></article>
+          <article><h3>COPE</h3><p>Boas práticas editoriais</p></article>
         </div>
-        <aside class="guide-note"><h3>Key points</h3><ul>
-          <li><strong>N</strong> = average number of permanent faculty members (excluding PPJ and PPS).</li>
-          <li><strong>4N</strong> = number of selected bibliographic outputs.</li>
-          <li><strong>M</strong> = max(10, N/4) = number of technical outputs.</li>
-          <li><strong>FWCI</strong>: the top 5% of articles by impact move up one tier.</li>
+        <aside class="guide-note"><h3>Pontos-chave</h3><ul>
+          <li><strong>N</strong> = número médio de docentes permanentes (sem PPJ e PPS).</li>
+          <li><strong>4N</strong> = número de produções bibliográficas selecionadas.</li>
+          <li><strong>M</strong> = max(10, N/4) = número de produções técnicas.</li>
+          <li><strong>FWCI</strong>: os 5% de artigos de maior impacto sobem um estrato. (O FWCI mede quantas citações o artigo recebeu em relação à média esperada para artigos do mesmo tipo, área e ano.)</li>
         </ul></aside>
       </section>
       <section id="flow-journals" class="guide-section">
-        <div class="eyebrow">02 / Journals</div><h2>From ISSN to final tier</h2>
-        <p class="guide-path">ISSN → Find percentiles → MAX(Scopus, WoS) → Base tier → SBC adjustment → Final</p>
+        <div class="eyebrow">02 / Periódicos</div><h2>Do ISSN ao estrato final</h2>
+        <p class="guide-path">ISSN → Buscar percentis → MAX(Scopus, WoS) → Estrato base → Ajuste SBC → Final</p>
         <div class="guide-grid">
-          <div class="table-wrap"><table><caption>Percentile table</caption><thead><tr><th scope="col">Tier</th><th scope="col">Percentile</th><th scope="col">Band</th></tr></thead><tbody><tr><th scope="row">A1</th><td>≥ 87.5</td><td>Top 12.5%</td></tr><tr><th scope="row">A2</th><td>≥ 75.0</td><td>Top 25%</td></tr><tr><th scope="row">A3</th><td>≥ 62.5</td><td>Top 37.5%</td></tr><tr><th scope="row">A4</th><td>≥ 50.0</td><td>Top 50%</td></tr><tr><th scope="row">A5</th><td>≥ 37.5</td><td>Top 62.5%</td></tr><tr><th scope="row">A6</th><td>≥ 25.0</td><td>Top 75%</td></tr><tr><th scope="row">A7</th><td>≥ 12.5</td><td>Top 87.5%</td></tr><tr><th scope="row">A8</th><td>&lt; 12.5</td><td>Bottom</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><caption>Tabela de percentis</caption><thead><tr><th scope="col">Estrato</th><th scope="col">Percentil</th><th scope="col">Faixa</th></tr></thead><tbody><tr><th scope="row">A1</th><td>≥ 87,5</td><td>12,5% melhores</td></tr><tr><th scope="row">A2</th><td>≥ 75,0</td><td>25% melhores</td></tr><tr><th scope="row">A3</th><td>≥ 62,5</td><td>37,5% melhores</td></tr><tr><th scope="row">A4</th><td>≥ 50,0</td><td>50% melhores</td></tr><tr><th scope="row">A5</th><td>≥ 37,5</td><td>62,5% melhores</td></tr><tr><th scope="row">A6</th><td>≥ 25,0</td><td>75% melhores</td></tr><tr><th scope="row">A7</th><td>≥ 12,5</td><td>87,5% melhores</td></tr><tr><th scope="row">A8</th><td>&lt; 12,5</td><td>Restante</td></tr></tbody></table></div>
           <div class="guide-stack">
-            <article class="guide-card"><h3>SBC adjustment</h3><p>Journals published by SBC can move up <strong>up to 2 tiers</strong>.</p><p class="caption">E.g.: A6 → A4; A4 → A2.</p></article>
-            <article class="guide-card"><h3>COPE exclusion</h3><p>Only journals from publishers that follow good editorial practices (COPE guidelines) are considered. Very recent journals with high percentiles are tagged “check”.</p><a href="https://publicationethics.org/" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></article>
-            <article class="guide-card"><h3>Calculation</h3><code>percentile = MAX(Scopus, WoS)</code></article>
+            <article class="guide-card"><h3>Ajuste SBC</h3><p>Periódicos publicados pela SBC podem subir <strong>até 2 estratos</strong>.</p><p class="caption">Ex.: A6 → A4; A4 → A2.</p></article>
+            <article class="guide-card"><h3>Exclusão COPE</h3><p>Só contam periódicos de editoras que seguem boas práticas editoriais (diretrizes do COPE). Periódicos muito recentes com percentil alto são marcados com “conferir”.</p><a href="https://publicationethics.org/" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></article>
+            <article class="guide-card"><h3>Cálculo</h3><code>percentil = MAX(Scopus, WoS)</code></article>
           </div>
         </div>
       </section>
       <section id="flow-events" class="guide-section">
-        <div class="eyebrow">03 / Conferences</div><h2>Two-stage classification</h2>
-        <p class="guide-path">H5-index → CE-SBC adjustment → Tier cap → Development incentive</p>
+        <div class="eyebrow">03 / Conferências</div><h2>Classificação em duas etapas</h2>
+        <p class="guide-path">Índice h5 → Ajuste CE-SBC → Teto do ajuste → Incentivo a eventos da SBC</p>
         <div class="guide-grid">
-          <div class="table-wrap"><table><caption>Stage 1 · H5-index</caption><thead><tr><th scope="col">Tier</th><th scope="col">Minimum H5</th></tr></thead><tbody><tr><th scope="row">A1</th><td>≥ 35</td></tr><tr><th scope="row">A2</th><td>≥ 25</td></tr><tr><th scope="row">A3</th><td>≥ 20</td></tr><tr><th scope="row">A4</th><td>≥ 15</td></tr><tr><th scope="row">A5</th><td>≥ 12</td></tr><tr><th scope="row">A6</th><td>≥ 9</td></tr><tr><th scope="row">A7</th><td>≥ 6</td></tr><tr><th scope="row">A8</th><td>&gt; 0</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><caption>Etapa 1 · Índice h5</caption><thead><tr><th scope="col">Estrato</th><th scope="col">h5 mínimo</th></tr></thead><tbody><tr><th scope="row">A1</th><td>≥ 35</td></tr><tr><th scope="row">A2</th><td>≥ 25</td></tr><tr><th scope="row">A3</th><td>≥ 20</td></tr><tr><th scope="row">A4</th><td>≥ 15</td></tr><tr><th scope="row">A5</th><td>≥ 12</td></tr><tr><th scope="row">A6</th><td>≥ 9</td></tr><tr><th scope="row">A7</th><td>≥ 6</td></tr><tr><th scope="row">A8</th><td>&gt; 0</td></tr></tbody></table></div>
           <div class="guide-stack">
-            <article class="guide-card"><h3>Stage 2 · CE-SBC</h3><dl class="guide-definitions"><div><dt>Top 10</dt><dd>+2 tiers</dd></div><div><dt>Top 20</dt><dd>+1 tier</dd></div><div><dt>Relevant</dt><dd>Unchanged</dd></div></dl></article>
-            <article class="guide-card"><h3>Tier cap</h3><p>Qualitative adjustments are capped at A3.</p></article>
-            <article class="guide-card"><h3>SBC development incentive</h3><ul><li>≥ 20 years of history → minimum A4.</li><li>≥ 10 years of history → minimum A5.</li></ul></article>
+            <article class="guide-card"><h3>Etapa 2 · CE-SBC</h3><dl class="guide-definitions"><div><dt>Top 10</dt><dd>+2 estratos</dd></div><div><dt>Top 20</dt><dd>+1 estrato</dd></div><div><dt>Relevante</dt><dd>Mantém</dd></div></dl></article>
+            <article class="guide-card"><h3>Teto</h3><p>Os ajustes qualitativos param em A3.</p></article>
+            <article class="guide-card"><h3>Incentivo a eventos da SBC</h3><ul><li>20 ou mais anos de história → mínimo A4.</li><li>10 ou mais anos de história → mínimo A5.</li></ul></article>
           </div>
         </div>
       </section>
       <section id="flow-metrics" class="guide-section">
-        <div class="eyebrow">04 / Metrics</div><h2>Output selection and weighting</h2>
+        <div class="eyebrow">04 / Métricas</div><h2>Seleção e peso das produções</h2>
         <div class="guide-grid guide-thirds">
-          <article class="guide-card"><h3>Parameters</h3><p><strong>N</strong> = average number of permanent faculty members (excluding PPJ and PPS).</p><p><strong>M</strong> = max(10, N/4).</p><p><strong>4N</strong> = bibliographic output limit.</p></article>
-          <article class="guide-card"><h3>4N selection</h3><ul><li>Top 4N articles</li><li>Books (L1, L2, L3)</li><li>Book chapters (CL1)</li></ul></article>
-          <article class="guide-card"><h3>M selection</h3><ul><li>Top M technical outputs</li><li>Tiers T1, T2 and T3</li></ul></article>
+          <article class="guide-card"><h3>Parâmetros</h3><p><strong>N</strong> = número médio de docentes permanentes (sem PPJ e PPS).</p><p><strong>M</strong> = max(10, N/4).</p><p><strong>4N</strong> = limite de produções bibliográficas.</p></article>
+          <article class="guide-card"><h3>Seleção 4N</h3><ul><li>Os 4N melhores artigos</li><li>Livros (L1, L2, L3)</li><li>Capítulos de livro (CL1)</li></ul></article>
+          <article class="guide-card"><h3>Seleção M</h3><ul><li>As M melhores produções técnicas</li><li>Estratos T1, T2 e T3</li></ul></article>
         </div>
-        <div class="formula-card"><h3>Bibliographic output</h3><p><code>ProdBib = #A1×1.000 + #A2×0.875 + #A3×0.750 + #A4×0.625<br>+ #L1×1.0 + #L2×0.8 + #L3×0.6 + #CL1×0.5</code></p><h3>Technical output</h3><p><code>ProdTec = #T1×1.0 + #T2×0.8 + #T3×0.6</code></p><h3>Weighting</h3><p><code>Weighted score = Total / N</code></p></div>
-        <div class="table-wrap"><table><caption>Weight table</caption><thead><tr><th scope="col">Type</th><th scope="col">Level 1</th><th scope="col">Level 2</th><th scope="col">Level 3</th><th scope="col">Level 4</th></tr></thead><tbody>
-          <tr><th scope="row">Articles</th><td>A1: 1.000</td><td>A2: 0.875</td><td>A3: 0.750</td><td>A4: 0.625</td></tr>
-          <tr><th scope="row">Books</th><td>L1: 1.0</td><td>L2: 0.8</td><td>L3: 0.6</td><td>—</td></tr>
-          <tr><th scope="row">Book chapters</th><td>CL1: 0.5</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><th scope="row">Technical outputs</th><td>T1: 1.0</td><td>T2: 0.8</td><td>T3: 0.6</td><td>—</td></tr>
+        <div class="formula-card"><h3>Produção bibliográfica</h3><p><code>ProdBib = #A1×1,000 + #A2×0,875 + #A3×0,750 + #A4×0,625<br>+ #L1×1,0 + #L2×0,8 + #L3×0,6 + #CL1×0,5</code></p><h3>Produção técnica</h3><p><code>ProdTec = #T1×1,0 + #T2×0,8 + #T3×0,6</code></p><h3>Ponderação</h3><p><code>Pontuação ponderada = Total / N</code></p></div>
+        <div class="table-wrap"><table><caption>Tabela de pesos</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Nível 1</th><th scope="col">Nível 2</th><th scope="col">Nível 3</th><th scope="col">Nível 4</th></tr></thead><tbody>
+          <tr><th scope="row">Artigos</th><td>A1: 1,000</td><td>A2: 0,875</td><td>A3: 0,750</td><td>A4: 0,625</td></tr>
+          <tr><th scope="row">Livros</th><td>L1: 1,0</td><td>L2: 0,8</td><td>L3: 0,6</td><td>—</td></tr>
+          <tr><th scope="row">Capítulos de livro</th><td>CL1: 0,5</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">Produções técnicas</th><td>T1: 1,0</td><td>T2: 0,8</td><td>T3: 0,6</td><td>—</td></tr>
         </tbody></table></div>
       </section>
       <section id="flow-concept" class="guide-section">
-        <div class="eyebrow">05 / Rating</div><h2>Ranking-based rating</h2>
-        <p class="guide-intro">Comparison with all programs in the field using weighted bibliographic output (ProdBib_ponderada).</p>
-        <ol class="concept-list" aria-label="Rating bands"><li><span class="concept-code">MB</span><div><strong>Very Good</strong><p>Programs of excellence</p></div><span class="concept-band">Top 20%</span></li><li><span class="concept-code">B</span><div><strong>Good</strong><p>Above the median</p></div><span class="concept-band">20%–50%</span></li><li><span class="concept-code">R</span><div><strong>Fair</strong><p>Close to the median</p></div><span class="concept-band">50%–70%</span></li><li><span class="concept-code">F</span><div><strong>Weak</strong><p>Below the median</p></div><span class="concept-band">70%–90%</span></li><li><span class="concept-code">I</span><div><strong>Insufficient</strong><p>Urgent improvement needed</p></div><span class="concept-band">Bottom 10%</span></li></ol>
-        <aside class="guide-note"><h3>Qualitative adjustment</h3><p>The base rating may be adjusted by the evaluation field based on:</p><ul><li>Relevant technical output</li><li>Balanced distribution among faculty members</li><li>Student participation in outputs</li><li>Consistent output throughout the four-year period</li></ul></aside>
+        <div class="eyebrow">05 / Conceito</div><h2>Conceito por posição no ranking</h2>
+        <p class="guide-intro">Comparação com todos os programas da área pela produção bibliográfica ponderada (ProdBib_ponderada).</p>
+        <ol class="concept-list" aria-label="Faixas de conceito"><li><span class="concept-code">MB</span><div><strong>Muito Bom</strong><p>Programas de excelência</p></div><span class="concept-band">20% melhores</span></li><li><span class="concept-code">B</span><div><strong>Bom</strong><p>Acima da mediana</p></div><span class="concept-band">20%–50%</span></li><li><span class="concept-code">R</span><div><strong>Regular</strong><p>Perto da mediana</p></div><span class="concept-band">50%–70%</span></li><li><span class="concept-code">F</span><div><strong>Fraco</strong><p>Abaixo da mediana</p></div><span class="concept-band">70%–90%</span></li><li><span class="concept-code">I</span><div><strong>Insuficiente</strong><p>Precisa melhorar com urgência</p></div><span class="concept-band">10% finais</span></li></ol>
+        <aside class="guide-note"><h3>Ajuste qualitativo</h3><p>A área pode ajustar o conceito base considerando:</p><ul><li>Produção técnica relevante</li><li>Distribuição equilibrada entre os docentes</li><li>Participação de alunos nas produções</li><li>Produção regular ao longo do quadriênio</li></ul></aside>
       </section>
-      <p class="caption">Procedure 2 guide · Computer Science 2025–2028, based on the supplied material. Classifications in the site's tables reflect the available dataset.</p>
+      <p class="caption">Guia do Procedimento 2 · Computação 2025–2028, com base no material fornecido. As classificações das tabelas do site refletem a base disponível.</p>
     </section>
     <footer class="site-footer">
-      <p>Unofficial estimate following the rules of the CAPES <em>Documento de Área 02 — Computação</em> (2025–2028). The final classification is the CAPES committee's. The list is recomputed every August.</p>
-      <p>Missing a venue or found an error? <a id="suggest-link" href="https://github.com/yiselisr-crypto/Plataforma-capes/issues/new?template=suggest-venue.yml" target="_blank" rel="noopener noreferrer">Suggest a venue or correction ↗</a> (needs a free GitHub account).</p>
+      <p>Estimativa não oficial, seguindo as regras do <em>Documento de Área 02 — Computação</em> da CAPES (2025–2028). A classificação final é da comissão da CAPES. A lista é recalculada todo mês de agosto.</p>
+      <p>Faltou um veículo ou achou um erro? <a id="suggest-link" href="https://github.com/yiselisr-crypto/Plataforma-capes/issues/new?template=suggest-venue.yml" target="_blank" rel="noopener noreferrer">Sugira um veículo ou correção ↗</a> (precisa de conta gratuita no GitHub).</p>
     </footer>
   </main>
 </body>

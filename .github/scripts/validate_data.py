@@ -132,6 +132,52 @@ def main():
         except Exception as exc:  # noqa: BLE001
             err(f'prazos.json could not be read: {exc}')
 
+    # tempos_revistas.json is optional (time to first decision of journals, filled by hand); if present it must be consistent.
+    tempos_path = ROOT / 'tempos_revistas.json'
+    if tempos_path.exists():
+        try:
+            tempos = json.loads(tempos_path.read_text(encoding='utf-8'))
+            known = {i for r in data.get('revistas', []) for i in [r.get('issn'), *(r.get('issns') or [])] if i}
+            recs = tempos.get('revistas', {})
+            if not isinstance(recs, dict):
+                err('tempos_revistas.json: "revistas" must be an object keyed by ISSN')
+                recs = {}
+            for issn, rec in recs.items():
+                if issn not in known:
+                    warnings.append(f'tempos_revistas.json: {issn} is not in capes_data.json')
+                days = rec.get('days')
+                if not (isinstance(days, (int, float)) and 0 < days < 1000):
+                    err(f'tempos_revistas.json: {issn} has an invalid "days" value: {days!r}')
+                if rec.get('status') not in ('confirmado', 'estimado'):
+                    err(f'tempos_revistas.json: {issn} status must be "confirmado" or "estimado"')
+            print(f'tempos_revistas.json: {len(recs)} journals with time to first decision')
+        except Exception as exc:  # noqa: BLE001
+            err(f'tempos_revistas.json could not be read: {exc}')
+
+    # acesso_aberto.json is optional (open access and APC waivers, rebuilt by atualizar_acesso_aberto.py); if present it must be consistent.
+    aa_path = ROOT / 'acesso_aberto.json'
+    if aa_path.exists():
+        try:
+            aa = json.loads(aa_path.read_text(encoding='utf-8'))
+            known = {i for r in data.get('revistas', []) for i in [r.get('issn'), *(r.get('issns') or [])] if i}
+            acordos = (aa.get('meta') or {}).get('acordos') or {}
+            recs = aa.get('revistas', {})
+            if not isinstance(recs, dict):
+                err('acesso_aberto.json: "revistas" must be an object keyed by ISSN')
+                recs = {}
+            for issn, rec in recs.items():
+                if issn not in known:
+                    warnings.append(f'acesso_aberto.json: {issn} is not in capes_data.json')
+                if rec.get('oa') not in ('aberto', 'hibrido', 'nao', '?'):
+                    err(f'acesso_aberto.json: {issn} has an invalid "oa" value: {rec.get("oa")!r}')
+                if rec.get('isento') not in (True, False, None):
+                    err(f'acesso_aberto.json: {issn} "isento" must be true, false or null')
+                if rec.get('isento') is True and rec.get('acordo') not in acordos:
+                    err(f'acesso_aberto.json: {issn} is "isento" but its agreement {rec.get("acordo")!r} is not in meta.acordos')
+            print(f'acesso_aberto.json: {len(recs)} journals, {sum(1 for r in recs.values() if r.get("isento"))} with a fee waiver')
+        except Exception as exc:  # noqa: BLE001
+            err(f'acesso_aberto.json could not be read: {exc}')
+
     for w in warnings[:20]:
         print(f'WARNING: {w}')
     if len(warnings) > 20:
