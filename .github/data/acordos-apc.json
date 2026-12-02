@@ -31,10 +31,13 @@
       "inicio": "2025-12-01",
       "fim": "2028-12-31",
       "datas": "artigos publicados de 01/12/2025 a 31/12/2028",
-      "puc": "a confirmar",
+      "puc": "confirmada",
       "url": "https://www.periodicos.capes.gov.br/images/documents/ACM%20Digital%20Library.pdf",
-      "nota": "Desde janeiro de 2026 tudo o que a ACM publica é aberto. O acordo da CAPES cobre os periódicos da ACM; a cobertura de artigos em conferências da ACM precisa ser confirmada.",
-      "editora_inteira": ["ACM", "Association for Computing Machinery"],
+      "nota": "Desde janeiro de 2026 tudo o que a ACM publica é aberto. A PUC-Rio está no Anexo II do contrato CAPES nº 56/2025 (vigente de 01/12/2025 a 01/12/2028). O guia da CAPES diz que os anais de conferências da ACM e da série ICPS também saem sem taxa; o contrato fala em 73 periódicos. Para conferências, confirme com a CAPES.",
+      "editora_inteira": [
+        "ACM",
+        "Association for Computing Machinery"
+      ],
       "listas": [],
       "lista_minimo": 0
     },
@@ -48,8 +51,10 @@
       "datas": "artigos aceitos de 01/01/2026 a 31/12/2028",
       "puc": "confirmada",
       "url": "https://www.springernature.com/br/open-science/oa-agreements/brazil/capes",
-      "nota": "Só periódicos híbridos dos selos Springer e Academic Journals (mais de 1.700). Periódicos totalmente abertos (BMC, SpringerOpen, Discover, npj) não estão no acordo. A cobertura dos periódicos Nature precisa ser confirmada.",
-      "listas": ["https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27829124/data/v5"],
+      "nota": "Só periódicos híbridos dos selos Springer e Academic Journals (mais de 1.700). Periódicos totalmente abertos (BMC, SpringerOpen, Discover, npj) não estão no acordo. Os periódicos da marca Nature (Nature Machine Intelligence etc.) entraram no contrato só para leitura; uma página da editora fala em publicação a partir de 01/09/2026, sem confirmação da CAPES.",
+      "listas": [
+        "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27829124/data/v5"
+      ],
       "lista_minimo": 1000
     },
     {
@@ -60,10 +65,12 @@
       "inicio": "2026-01-01",
       "fim": "2028-12-31",
       "datas": "artigos aceitos de 01/01/2026 a 31/12/2028",
-      "puc": "a confirmar",
+      "puc": "confirmada",
       "url": "https://www.elsevier.com/pt-br/open-access/agreements/capes",
-      "nota": "Só periódicos híbridos (cerca de 1.600). Periódicos totalmente abertos da Elsevier não estão no acordo.",
-      "listas": ["https://agreements.journals.elsevier.com/capes"],
+      "nota": "Só periódicos híbridos (cerca de 1.600). Periódicos totalmente abertos da Elsevier não estão no acordo. A PUC-Rio está no Anexo II do contrato CAPES nº 57/2025.",
+      "listas": [
+        "https://agreements.journals.elsevier.com/capes"
+      ],
       "lista_minimo": 800
     },
     {
@@ -72,12 +79,14 @@
       "editora": "Wiley",
       "cobre": "hibridos",
       "inicio": "2025-01-28",
-      "fim": null,
-      "datas": "artigos aceitos a partir de 28/01/2025 (data final não informada nas páginas consultadas)",
+      "fim": "2028-01-28",
+      "datas": "artigos aceitos de 28/01/2025 a 28/01/2028 (contrato CAPES nº 04/2025)",
       "puc": "a confirmar",
       "url": "https://www.periodicos.capes.gov.br/images/documents/CAPES%20LANDING%20PAGE_Wiley.pdf",
-      "nota": "Só periódicos híbridos (cerca de 1.300). Os totalmente abertos da Wiley (inclusive os antigos Hindawi e IET) não estão no acordo.",
-      "listas": ["https://www.gov.br/capes/pt-br/centrais-de-conteudo/19022025_PERIDICOSELEGVEISWILEY_LINKS.xlsx"],
+      "nota": "Só periódicos híbridos (cerca de 1.300). Os totalmente abertos da Wiley (inclusive os antigos Hindawi e IET) não estão no acordo. A lista de instituições do contrato não está publicada; o acordo cobre as 434 instituições do Portal, as mesmas do acordo com a Elsevier, em que a PUC-Rio aparece.",
+      "listas": [
+        "https://www.gov.br/capes/pt-br/centrais-de-conteudo/19022025_PERIDICOSELEGVEISWILEY_LINKS.xlsx"
+      ],
       "lista_minimo": 800
     },
     {
@@ -85,13 +94,15 @@
       "nome": "CAPES–ACS",
       "editora": "American Chemical Society",
       "cobre": "todos",
-      "inicio": "2024-02-27",
-      "fim": null,
-      "datas": "contrato de 5 anos assinado em fevereiro de 2024",
-      "puc": "a confirmar",
+      "inicio": "2024-05-07",
+      "fim": "2029-05-07",
+      "datas": "contrato CAPES nº 25/2024, de 07/05/2024 a 07/05/2029",
+      "puc": "confirmada",
       "url": "https://acsopenscience.org/customers/capes/",
-      "nota": "Cobre todos os periódicos da ACS, abertos e híbridos.",
-      "editora_inteira": ["American Chemical Society"],
+      "nota": "Cobre todos os periódicos da ACS, abertos e híbridos. A PUC-Rio está no Anexo II do contrato.",
+      "editora_inteira": [
+        "American Chemical Society"
+      ],
       "listas": [],
       "lista_minimo": 0
     },
@@ -100,13 +111,16 @@
       "nome": "CAPES–Royal Society",
       "editora": "Royal Society",
       "cobre": "todos",
-      "inicio": "2025-07-01",
-      "fim": null,
-      "datas": "contrato de 5 anos assinado em meados de 2025",
-      "puc": "a confirmar",
+      "inicio": "2025-04-17",
+      "fim": "2030-04-17",
+      "datas": "contrato CAPES nº 16/2025, de 17/04/2025 a 17/04/2030",
+      "puc": "confirmada",
       "url": "https://royalsociety.org/journals/capes/",
-      "nota": "Cobre todos os periódicos da Royal Society (não confundir com a Royal Society of Chemistry).",
-      "editora_inteira": ["Royal Society", "The Royal Society"],
+      "nota": "Cobre todos os periódicos da Royal Society (não confundir com a Royal Society of Chemistry). A PUC-Rio está na lista de 260 instituições do acordo.",
+      "editora_inteira": [
+        "Royal Society",
+        "The Royal Society"
+      ],
       "listas": [],
       "lista_minimo": 0
     }
