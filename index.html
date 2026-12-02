@@ -112,7 +112,7 @@
 
     <section id="conferences-panel" class="tab-panel" role="tabpanel" hidden>
       <div class="filter-grid">
-        <input id="conference-search" type="search" placeholder="Name, acronym or area — comma for multiple" aria-label="Search conferences" />
+        <input id="conference-search" type="search" placeholder="Name, acronym or area (comma: several)" aria-label="Search conferences" />
 
         <div class="multi-select" id="conference-area-filter">
           <button type="button" class="multi-select-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Filter conferences by area">
@@ -150,6 +150,15 @@
           <option value="down">Moved down</option>
           <option value="added">Added to the list</option>
         </select>
+
+        <select id="conference-deadline" aria-label="Filter conferences by submission deadline">
+          <option value="">Any deadline</option>
+          <option value="30">Deadline in the next 30 days</option>
+          <option value="90">Next 90 days</option>
+          <option value="180">Next 6 months</option>
+          <option value="open">Any upcoming deadline</option>
+          <option value="none">No upcoming deadline</option>
+        </select>
       </div>
       <div class="toolbar">
         <div class="presets" id="conference-presets" role="group" aria-label="Area shortcuts"></div>
@@ -160,7 +169,7 @@
         </div>
       </div>
       <p id="conference-caption" class="caption" aria-live="polite"></p>
-      <p class="caption">Deadlines come from the previous list and most are out of date: confirm them on the conference website.</p>
+      <p id="deadline-note" class="caption">Deadlines come from the previous list and most are out of date: confirm them on the conference website.</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr>
@@ -171,7 +180,7 @@
             <th scope="col"><button type="button" class="sort" data-view="conference" data-key="estrato">Estrato</button></th>
             <th scope="col">Counts for</th>
             <th scope="col">Areas</th>
-            <th scope="col">Deadlines</th>
+            <th scope="col"><button type="button" class="sort" data-view="conference" data-key="deadline">Next deadline</button></th>
           </tr></thead>
           <tbody id="conference-body"></tbody>
         </table>

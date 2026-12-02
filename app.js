@@ -34,6 +34,8 @@ const views = {
 };
 let areas = [];
 let meta = {};
+let prazosMeta = null; // prazos.json: deadlines from open databases, refreshed separately from capes_data.json
+let prazosBySigla = {};
 let chartsState = 'idle';
 let lastHash = '';
 
@@ -74,12 +76,41 @@ function parseDates(text) {
 }
 
 function deadlineState(row) {
+  if (row.prazo) return row.prazo.next ? 'open' : 'closed';
   const text = [row.submission, row.event_date].filter(Boolean).join(' ');
   if (!text) return '';
   const dates = parseDates(text);
   if (dates.length && dates.every((d) => d < today)) return 'past';
   return 'check';
 }
+
+// Builds the next and the last submission deadline from prazos.json (dates are stored in UTC).
+function prazoOf(sigla) {
+  const rec = prazosBySigla[sigla];
+  if (!rec) return null;
+  const all = [];
+  (rec.editions ?? []).forEach((edition) => (edition.deadlines ?? []).forEach((d) => {
+    const date = new Date(d.utc);
+    if (!Number.isNaN(date.getTime())) all.push({ ...d, date, edition });
+  }));
+  if (!all.length) return null;
+  all.sort((a, b) => a.date - b.date);
+  const upcoming = all.filter((d) => d.date >= today);
+  const past = all.filter((d) => d.date < today);
+  const next = upcoming[0] ?? null;
+  return {
+    source: rec.source,
+    next,
+    upcoming: next ? upcoming.filter((d) => d.edition === next.edition) : [],
+    last: past[past.length - 1] ?? null,
+    edition: next ? next.edition : (past[past.length - 1]?.edition ?? null),
+  };
+}
+
+const DAY = 24 * 60 * 60 * 1000;
+const daysUntil = (date) => Math.ceil((date - today) / DAY);
+const fmtDay = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtDateTime = (date) => date.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
 
 function normalizeRows(rows, kind) {
   return (rows ?? []).map((row, index) => {
@@ -99,7 +130,11 @@ function normalizeRows(rows, kind) {
     const issns = Array.isArray(row.issns) ? row.issns : [];
     out.search = [row.name, row.sigla, row.issn, ...issns, ...issns.map((i) => String(i).replace('-', '')),
       out.areas_str, row.partner_journal].filter(Boolean).join(' ').toLowerCase();
-    if (kind === 'conference') out.deadline = deadlineState(row);
+    if (kind === 'conference') {
+      out.prazo = prazoOf(row.sigla);
+      out.deadline = deadlineState(out);
+      out.deadline_ts = out.prazo?.next ? out.prazo.next.date.getTime() : null;
+    }
     return out;
   });
 }
@@ -114,7 +149,16 @@ function filterState(kind) {
     estratos: [...view.estratos],
     level: view.controls.level.value,
     change: view.controls.change.value,
+    deadline: view.controls.deadline ? view.controls.deadline.value : '',
   };
+}
+
+function matchesDeadline(row, filter) {
+  if (!filter) return true;
+  if (filter === 'none') return !row.deadline_ts;
+  if (!row.deadline_ts) return false;
+  if (filter === 'open') return true;
+  return daysUntil(new Date(row.deadline_ts)) <= Number(filter);
 }
 
 function matchesLevel(row, level) {
@@ -135,10 +179,15 @@ function filteredRows(kind) {
     && (state.areas.length === 0 || row.areas.some((area) => state.areas.includes(area)))
     && (state.estratos.length === 0 || state.estratos.includes(row.estrato))
     && matchesLevel(row, state.level)
-    && (!state.change || row.change === state.change))
+    && (!state.change || row.change === state.change)
+    && matchesDeadline(row, state.deadline))
     .sort((a, b) => {
       let cmp;
-      if (key === 'estrato') cmp = (rank(a.estrato) - rank(b.estrato)) || (b.metric - a.metric);
+      if (key === 'deadline') {
+        // Soonest deadline first; venues without an upcoming deadline always go last.
+        if (!a.deadline_ts || !b.deadline_ts) return (!a.deadline_ts - !b.deadline_ts) || (rank(a.estrato) - rank(b.estrato));
+        cmp = a.deadline_ts - b.deadline_ts;
+      } else if (key === 'estrato') cmp = (rank(a.estrato) - rank(b.estrato)) || (b.metric - a.metric);
       else if (key === 'name' || key === 'sigla') cmp = String(a[key] ?? '').localeCompare(String(b[key] ?? ''), 'en', { sensitivity: 'base' });
       else cmp = Number(b[key] ?? -1) - Number(a[key] ?? -1); // numbers: highest first
       return cmp * dir || String(a.name).localeCompare(String(b.name));
@@ -211,8 +260,22 @@ function detailHtml(row, kind) {
     if (row.sbc_event) facts.push(`SBC event${row.editions ? `, ${row.editions} editions` : ''}`);
     if (row.partner_journal) facts.push(`Partner journal: ${row.partner_journal} (${row.partner_estrato ?? '—'})`);
     if (row.workshop) facts.push('Workshop: does not count for our group');
-    if (row.submission) facts.push(`Submission: ${row.submission}`);
-    if (row.event_date) facts.push(`Event: ${row.event_date}`);
+    if (!row.prazo && row.submission) facts.push(`Submission (previous list): ${row.submission}`);
+    if (!row.prazo && row.event_date) facts.push(`Event (previous list): ${row.event_date}`);
+  }
+
+  let deadlines = '';
+  if (kind === 'conference' && row.prazo?.edition) {
+    const { edition } = row.prazo;
+    const items = (edition.deadlines ?? []).map((d) => {
+      const date = new Date(d.utc);
+      const when = `${fmtDateTime(date)} (${d.local} ${d.tz})`;
+      return `${d.label}${d.comment ? ` — ${d.comment}` : ''}: ${when}${date < today ? ' · passed' : ''}`;
+    });
+    const where = [edition.date, edition.place].filter(Boolean).join(' · ');
+    deadlines = `<p class="detail-label">Submission deadlines, ${escapeHtml(edition.year ?? '')} edition</p>${list(items)}`
+      + `${where ? `<p>Event: ${escapeHtml(where)}</p>` : ''}`
+      + `<p>${link(edition.link, 'Conference website')} <span class="caption">· source: ${escapeHtml(sourceName(row.prazo.source))}; always confirm on the website</span></p>`;
   }
 
   let history = '';
@@ -227,6 +290,7 @@ function detailHtml(row, kind) {
         <p class="detail-label">How the estrato was computed</p>
         ${list(row.notes) || '<p class="caption">No calculation notes.</p>'}
         ${history}
+        ${deadlines}
       </div>
       <div>
         ${row.flags?.length ? `<p class="detail-label warn">Check before relying on it</p>${list(row.flags)}` : ''}
@@ -236,7 +300,26 @@ function detailHtml(row, kind) {
     </div>`;
 }
 
+function sourceName(id) {
+  return (prazosMeta?.sources ?? []).find((s) => s.id === id)?.name ?? id;
+}
+
 function deadlineCell(row) {
+  const p = row.prazo;
+  if (p?.next) {
+    const days = daysUntil(p.next.date);
+    const soon = days <= 30 ? ' tag-soon' : '';
+    const others = p.upcoming.slice(1, 3).map((d) => `<div class="sub">${escapeHtml(d.label)}: ${escapeHtml(fmtDay(d.date))}</div>`).join('');
+    const event = [p.next.edition.date, p.next.edition.place].filter(Boolean).join(' · ');
+    return `<div class="deadline"><div><strong title="${escapeHtml(fmtDateTime(p.next.date))}">${escapeHtml(fmtDay(p.next.date))}</strong>`
+      + ` <span class="tag${soon}">${days <= 0 ? 'today' : `in ${days} day${days === 1 ? '' : 's'}`}</span></div>`
+      + `<div class="sub">${escapeHtml(p.next.label)}</div>${others}`
+      + `${event ? `<div class="sub">Event: ${escapeHtml(event)}</div>` : ''}</div>`;
+  }
+  if (p?.last) {
+    return `<div class="deadline"><div>Last: ${escapeHtml(fmtDay(p.last.date))}</div>`
+      + '<span class="tag tag-warn" title="The last known deadline has passed and the next edition is not in the open databases yet">next edition not announced</span></div>';
+  }
   const parts = [];
   if (row.submission) parts.push(`<div>Sub.: ${escapeHtml(row.submission)}</div>`);
   if (row.event_date) parts.push(`<div>Event: ${escapeHtml(row.event_date)}</div>`);
@@ -289,7 +372,7 @@ function renderConferences() {
       <td data-label="Estrato">${badge(row.estrato)}</td>
       <td data-label="Counts for">${levelBadges(row)}</td>
       <td data-label="Areas">${escapeHtml(row.areas_str)}</td>
-      <td data-label="Deadlines">${deadlineCell(row)}</td>
+      <td data-label="Next deadline">${deadlineCell(row)}</td>
     </tr>${open ? `<tr class="detail-row"><td colspan="8">${detailHtml(row, 'conference')}</td></tr>` : ''}`;
   }).join('') : '<tr><td class="empty" colspan="8">No conferences match these filters.</td></tr>';
   updateSortButtons('conference');
@@ -302,7 +385,7 @@ function updateSortButtons(kind) {
   document.querySelectorAll(`.sort[data-view="${kind}"]`).forEach((button) => {
     const active = button.dataset.key === key;
     // Text columns and estrato (A1 first) go up with dir 1; numeric columns show the highest first with dir 1.
-    const numeric = !['name', 'sigla', 'estrato'].includes(button.dataset.key);
+    const numeric = !['name', 'sigla', 'estrato', 'deadline'].includes(button.dataset.key);
     const ascending = numeric ? dir === -1 : dir === 1;
     button.closest('th').setAttribute('aria-sort', active ? (ascending ? 'ascending' : 'descending') : 'none');
     button.dataset.dir = active ? (ascending ? '▲' : '▼') : '';
@@ -512,6 +595,7 @@ function buildHash() {
     if (state.estratos.length) params.set(`${p}estrato`, state.estratos.join('|'));
     if (state.level) params.set(`${p}level`, state.level);
     if (state.change) params.set(`${p}change`, state.change);
+    if (state.deadline) params.set(`${p}deadline`, state.deadline);
     if (view.sort.key !== 'estrato' || view.sort.dir !== 1) params.set(`${p}sort`, `${view.sort.key}${view.sort.dir === 1 ? '' : '-desc'}`);
   });
   const text = params.toString();
@@ -540,6 +624,7 @@ function readHash() {
     const setSelect = (select, value) => { select.value = [...select.options].some((o) => o.value === value) ? value : ''; };
     setSelect(view.controls.level, params.get(`${p}level`) ?? '');
     setSelect(view.controls.change, params.get(`${p}change`) ?? '');
+    if (view.controls.deadline) setSelect(view.controls.deadline, params.get(`${p}deadline`) ?? '');
     const sort = params.get(`${p}sort`);
     if (sort) {
       const key = sort.replace(/-desc$/, '');
@@ -578,7 +663,11 @@ function downloadCsv(kind) {
     : [['Acronym', (r) => r.sigla], ['Conference', (r) => r.name], ['h5', (r) => r.h5], ['CE-SBC', (r) => r.ce_sbc],
       ['Estrato', (r) => r.estrato], ['Partner journal', (r) => r.partner_journal], ['Counts for PhD', (r) => yes(r.level.phd)],
       ['Counts for MSc', msc], ['Workshop', (r) => yes(r.workshop)], ['Change', (r) => r.change], ['Previous estrato', (r) => r.estrato_prev],
-      ['Areas', (r) => r.areas], ['Submission', (r) => r.submission], ['Event', (r) => r.event_date],
+      ['Areas', (r) => r.areas],
+      ['Next deadline (UTC)', (r) => r.prazo?.next?.utc ?? ''], ['Deadline type', (r) => r.prazo?.next?.label ?? ''],
+      ['Last deadline (UTC)', (r) => (r.prazo?.next ? '' : r.prazo?.last?.utc ?? '')],
+      ['Event', (r) => r.prazo?.edition?.date ?? r.event_date], ['Place', (r) => r.prazo?.edition?.place ?? ''],
+      ['Conference website', (r) => r.prazo?.edition?.link ?? ''], ['Submission (previous list)', (r) => (r.prazo ? '' : r.submission)],
       ['How it was computed', (r) => r.notes], ['Google Scholar', (r) => r.scholar_url]];
   const lines = [columns.map(([title]) => csvValue(title)).join(','), ...rows.map((row) => columns.map(([, get]) => csvValue(get(row))).join(','))];
   const blob = new Blob([`﻿${lines.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' });
@@ -611,6 +700,7 @@ function clearFilters(kind) {
   view.estratos.clear();
   view.controls.level.value = '';
   view.controls.change.value = '';
+  if (view.controls.deadline) view.controls.deadline.value = '';
   view.sort = { key: 'estrato', dir: 1 };
   view.controls.areaSelect.refresh();
   view.controls.estratoSelect.refresh();
@@ -727,6 +817,12 @@ function renderMeta() {
     + ` · <strong>next update: August ${nextYear}</strong>`
     + `${stale ? ' · <span class="tag tag-warn">this list is past its yearly update</span>' : ''}`
     + '. Unofficial estimate: the final classification is the CAPES committee\'s.';
+  const note = byId('deadline-note');
+  if (note && prazosMeta) {
+    const names = (prazosMeta.sources ?? []).map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.name)}</a>`).join(' and ');
+    note.innerHTML = `Deadlines for ${prazosMeta.matched} conferences come from the open databases ${names}, updated ${escapeHtml(formatDate(String(prazosMeta.generated).slice(0, 10)))}. `
+      + 'Times are shown in your time zone. Always confirm on the conference website before planning a submission.';
+  }
 }
 
 // ---------- setup ----------
@@ -736,6 +832,7 @@ function setupView(kind) {
   view.controls.search = byId(`${kind}-search`);
   view.controls.level = byId(`${kind}-level`);
   view.controls.change = byId(`${kind}-change`);
+  view.controls.deadline = byId(`${kind}-deadline`); // conferences only
   view.controls.areaSelect = createMultiSelect({
     rootId: `${kind}-area-filter`, options: areas, selected: view.areas, placeholder: 'All areas', onChange: () => onFiltersChanged(kind),
   });
@@ -756,6 +853,7 @@ function setupView(kind) {
   });
   view.controls.level.addEventListener('change', () => onFiltersChanged(kind));
   view.controls.change.addEventListener('change', () => onFiltersChanged(kind));
+  if (view.controls.deadline) view.controls.deadline.addEventListener('change', () => onFiltersChanged(kind));
   byId(`${kind}-presets`).addEventListener('click', (event) => {
     const chip = event.target.closest('[data-preset]');
     if (chip) togglePreset(kind, Number(chip.dataset.preset));
@@ -798,6 +896,8 @@ function setupActions() {
 async function init() {
   setupTabs();
 
+  // Deadlines are optional: if prazos.json is missing, the old free-text deadlines are shown.
+  const prazosPromise = fetch('./prazos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try {
     const response = await fetch('./capes_data.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -805,6 +905,11 @@ async function init() {
     const raw = await response.json();
     meta = raw.meta ?? {};
     areas = Array.isArray(raw.areas) ? raw.areas : [];
+    const prazos = await prazosPromise;
+    if (prazos?.conferencias) {
+      prazosMeta = prazos.meta ?? {};
+      prazosBySigla = prazos.conferencias;
+    }
     views.journal.rows = normalizeRows(raw.revistas, 'journal');
     views.conference.rows = normalizeRows(raw.conferencias, 'conference');
     const all = [...views.journal.rows, ...views.conference.rows];

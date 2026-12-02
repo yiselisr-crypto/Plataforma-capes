@@ -1,0 +1,54 @@
+name: Update conference deadlines
+
+# Once a week (and on demand, from the Actions tab), rebuilds prazos.json from the open
+# deadline databases and commits it only if the deadlines changed. It never touches capes_data.json.
+on:
+  schedule:
+    - cron: '23 9 * * 1'   # Mondays, 09:23 UTC (06:23 in Rio)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: prazos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+      - name: Rebuild prazos.json
+        run: |
+          cp prazos.json /tmp/prazos-old.json 2>/dev/null || echo '{}' > /tmp/prazos-old.json
+          python3 .github/scripts/atualizar_prazos.py --dados capes_data.json --saida prazos.json --baixar --relatorio /tmp/relatorio-prazos.md
+          cat /tmp/relatorio-prazos.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate
+        run: python3 .github/scripts/validate_data.py
+      - name: Commit if the deadlines changed
+        id: commit
+        run: |
+          changed=$(python3 -c "import json; a=json.load(open('/tmp/prazos-old.json')).get('conferencias'); b=json.load(open('prazos.json'))['conferencias']; print('yes' if a != b else 'no')")
+          if [ "$changed" = "no" ]; then
+            echo "Deadlines unchanged; nothing to commit."
+            git checkout -- prazos.json 2>/dev/null || true
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prazos.json
+          git commit -m "Atualiza prazos das conferências (automático)"
+          git push
+          echo "pushed=yes" >> "$GITHUB_OUTPUT"
+      - name: Publish the site
+        # Commits made by this workflow do not start a Pages build on their own, so request one.
+        if: steps.commit.outputs.pushed == 'yes'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
