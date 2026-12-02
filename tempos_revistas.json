@@ -2215,6 +2215,16 @@
    "retrieved": "2026-12-02",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 50 dias até a decisão após a revisão e 133 dias até o aceite."
+  },
+  "0969-6016": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/14753995/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
   }
  }
 }
