@@ -1520,12 +1520,238 @@
   "1424-8220": {
    "days": 17.8,
    "stat": "mediana",
-   "metric": "First decision",
+   "metric": "First decision (median)",
    "source": "MDPI",
    "url": "https://www.mdpi.com/journal/sensors",
    "period": "1º semestre de 2026",
    "retrieved": "2026-12-02",
    "status": "confirmado"
+  },
+  "1300-686X": {
+   "days": 23.3,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/mca",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2504-4990": {
+   "days": 18.7,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/make",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2571-5577": {
+   "days": 21.3,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/asi",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2504-2289": {
+   "days": 23.3,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/BDCC",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2073-431X": {
+   "days": 15.4,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/computers",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2813-2084": {
+   "days": 17.4,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/virtualworlds",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2218-6581": {
+   "days": 20,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/robotics",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2313-433X": {
+   "days": 21.3,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/jimaging",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2673-7426": {
+   "days": 20.8,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/biomedinformatics",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2079-9292": {
+   "days": 14.8,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/electronics",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2673-6470": {
+   "days": 25.6,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/digital",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2414-4088": {
+   "days": 22.8,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/mti",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2076-3417": {
+   "days": 15,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/applsci",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2227-7390": {
+   "days": 17.4,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/mathematics",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2673-2688": {
+   "days": 20.4,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/ai",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2673-4052": {
+   "days": 24.8,
+   "stat": "mediana",
+   "metric": "First decision (median)",
+   "source": "MDPI",
+   "url": "https://www.mdpi.com/journal/automation",
+   "period": "1º semestre de 2026",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0098-3004": {
+   "days": 13,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/computers-and-geosciences",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 76 dias até a decisão após a revisão."
+  },
+  "0959-6526": {
+   "days": 6,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/journal-of-cleaner-production",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 64 dias até a decisão após a revisão."
+  },
+  "0952-1976": {
+   "days": 27,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 85 dias até a decisão após a revisão."
+  },
+  "0045-7825": {
+   "days": 3,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/computer-methods-in-applied-mechanics-and-engineering",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 36 dias até a decisão após a revisão."
+  },
+  "0957-4174": {
+   "days": 5,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/expert-systems-with-applications",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 62 dias até a decisão após a revisão."
+  },
+  "0031-3203": {
+   "days": 37,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/pattern-recognition",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 103 dias até a decisão após a revisão."
   }
  }
 }
