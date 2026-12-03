@@ -3732,6 +3732,108 @@
    "period": "2025",
    "retrieved": "2026-12-02",
    "status": "confirmado"
+  },
+  "0031-868X": {
+   "days": 13,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/14779730/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Título atual: The Photogrammetric Record."
+  },
+  "2689-9655": {
+   "days": 40,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/26899655/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1478-596X": {
+   "days": 25,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/1478596x/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Título atual: The International Journal of Medical Robotics and Computer Assisted Surgery."
+  },
+  "1687-6415": {
+   "days": 54,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/4909/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1687-5893": {
+   "days": 51,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/3637/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1687-9600": {
+   "days": 36,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/9140/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1687-7047": {
+   "days": 65,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/2952/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0271-2091": {
+   "days": 27,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/10970363/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1096-4290": {
+   "days": 42,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/ijmce/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1687-5591": {
+   "days": 59,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/8203/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
   }
  }
 }
