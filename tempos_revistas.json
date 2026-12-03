@@ -3224,6 +3224,97 @@
    "retrieved": "2026-12-02",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 93 dias até a decisão após a revisão."
+  },
+  "1074-5351": {
+   "days": 2,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/10991131/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1942-4787": {
+   "days": 63,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://wires.onlinelibrary.wiley.com/journal/19424795/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Título atual: WIREs Data Mining and Knowledge Discovery."
+  },
+  "1687-9724": {
+   "days": 47,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/page/journal/4795/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1556-4959": {
+   "days": 16,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/15564967/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "2640-4567": {
+   "days": 12,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://advanced.onlinelibrary.wiley.com/journal/26404567/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1756-8757": {
+   "days": 18,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/17568765/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0738-4602": {
+   "days": 14,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/23719621/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "1868-1743": {
+   "days": 15,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/18681751/journal-metrics",
+   "period": "2025",
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
+  },
+  "0890-6327": {
+   "days": 3,
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Wiley",
+   "url": "https://onlinelibrary.wiley.com/journal/10991115",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado"
   }
  }
 }
