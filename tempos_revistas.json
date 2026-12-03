@@ -3977,6 +3977,58 @@
    "period": "2025",
    "retrieved": "2026-12-03",
    "status": "confirmado"
+  },
+  "2635-0041": {
+   "days": 37,
+   "stat": "mediana",
+   "metric": "Median days from submission to first decision",
+   "source": "Oxford University Press",
+   "url": "https://academic.oup.com/bioinformaticsadvances/pages/about",
+   "period": "2025",
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "Mediana até a decisão final em 2025: 80 dias."
+  },
+  "2752-8200": {
+   "days": 59,
+   "stat": "mediana",
+   "metric": "Median days from submission to first decision",
+   "source": "Oxford University Press",
+   "url": "https://academic.oup.com/rasti/pages/about",
+   "period": "2025",
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "Mediana até a decisão final em 2025: 150 dias."
+  },
+  "0263-5577": {
+   "days": 38.7,
+   "stat": null,
+   "metric": "Time to first decision",
+   "source": "Emerald",
+   "url": "https://www.emerald.com/imds",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1744-0084": {
+   "days": 8.2,
+   "stat": null,
+   "metric": "Time to first decision",
+   "source": "Emerald",
+   "url": "https://www.emerald.com/ijwis",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1756-378X": {
+   "days": 7.2,
+   "stat": null,
+   "metric": "Time to first decision",
+   "source": "Emerald",
+   "url": "https://www.emerald.com/ijicc",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
   }
  }
 }
