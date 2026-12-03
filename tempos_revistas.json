@@ -3092,6 +3092,138 @@
    "retrieved": "2026-12-02",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 49 dias até a decisão após a revisão."
+  },
+  "2772-5030": {
+   "days": 8,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/telematics-and-informatics-reports",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 53 dias até a decisão após a revisão."
+  },
+  "2666-0539": {
+   "days": 5,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/sensors-and-actuators-reports",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 34 dias até a decisão após a revisão."
+  },
+  "2352-9148": {
+   "days": 2,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/informatics-in-medicine-unlocked",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 36 dias até a decisão após a revisão."
+  },
+  "1569-190X": {
+   "days": 19,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/simulation-modelling-practice-and-theory",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 64 dias até a decisão após a revisão."
+  },
+  "2096-5796": {
+   "days": 7,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "KeAi (ScienceDirect)",
+   "url": "https://www.sciencedirect.com/journal/virtual-reality-and-intelligent-hardware",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 112 dias até a decisão após a revisão."
+  },
+  "0305-0548": {
+   "days": 1,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/computers-and-operations-research",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 81 dias até a decisão após a revisão."
+  },
+  "2949-7191": {
+   "days": 10,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/natural-language-processing-journal",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 63 dias até a decisão após a revisão."
+  },
+  "2949-866X": {
+   "days": 5,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "KeAi (ScienceDirect)",
+   "url": "https://www.sciencedirect.com/journal/intelligent-pharmacy",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 21 dias até a decisão após a revisão."
+  },
+  "2949-8554": {
+   "days": 4,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "KeAi (ScienceDirect)",
+   "url": "https://www.sciencedirect.com/journal/journal-of-automation-and-intelligence",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 63 dias até a decisão após a revisão."
+  },
+  "0165-1684": {
+   "days": 3,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/signal-processing",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 76 dias até a decisão após a revisão."
+  },
+  "1877-7503": {
+   "days": 3,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/journal-of-computational-science",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 95 dias até a decisão após a revisão."
+  },
+  "0021-9991": {
+   "days": 7,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/journal-of-computational-physics",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 93 dias até a decisão após a revisão."
   }
  }
 }
