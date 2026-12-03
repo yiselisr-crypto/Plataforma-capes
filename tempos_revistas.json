@@ -3934,6 +3934,17 @@
    "period": null,
    "retrieved": "2026-12-03",
    "status": "confirmado"
+  },
+  "1073-0516": {
+   "days": 60,
+   "stat": "média",
+   "metric": "Our average time to a first decision with peer review",
+   "source": "ACM",
+   "url": "https://dl.acm.org/journal/tochi/author-guidelines",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "A revista informa \"cerca de 60 dias\" para artigos que passam por revisão, diz que a distribuição tem dois picos (decisões rápidas e lentas) e que busca decidir tudo em até 90 dias."
   }
  }
 }
