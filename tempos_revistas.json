@@ -4050,6 +4050,17 @@
    "retrieved": "2026-12-03",
    "status": "confirmado",
    "note": "No mesmo ano, a mediana até a decisão final também foi de 23 dias."
+  },
+  "1537-5110": {
+   "days": 11,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier (Academic Press)",
+   "url": "https://www.sciencedirect.com/journal/biosystems-engineering/about/insights",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 71 dias até a decisão após a revisão."
   }
  }
 }
