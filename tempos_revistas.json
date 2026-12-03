@@ -4072,6 +4072,37 @@
    "retrieved": "2026-12-03",
    "status": "estimado",
    "note": "A revista só publica um gráfico, sem o número escrito, e o último ano é 2021: o valor (cerca de 200 dias) foi lido na linha da mediana. Vale só para artigos enviados à revisão; a mediana vem subindo desde 2015."
+  },
+  "0306-4573": {
+   "days": 2,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/information-processing-and-management",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 61 dias até a decisão após a revisão e 145 dias da submissão ao aceite. Valores copiados pelo Paulo da página da revista em 03/12/2026 (o site da Elsevier é bloqueado para o Claude)."
+  },
+  "1384-5810": {
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "days": 3,
+   "url": "https://link.springer.com/journal/10618"
+  },
+  "1386-145X": {
+   "stat": "mediana",
+   "metric": "Submission to first decision (median)",
+   "source": "Springer Nature",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "days": 11,
+   "url": "https://link.springer.com/journal/11280"
   }
  }
 }
