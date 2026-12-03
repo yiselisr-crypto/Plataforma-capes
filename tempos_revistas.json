@@ -4029,6 +4029,16 @@
    "period": null,
    "retrieved": "2026-12-03",
    "status": "confirmado"
+  },
+  "0332-1649": {
+   "days": 21.8,
+   "stat": null,
+   "metric": "Time to first decision",
+   "source": "Emerald",
+   "url": "https://www.emerald.com/compel",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
   }
  }
 }
