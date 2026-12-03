@@ -4039,6 +4039,17 @@
    "period": null,
    "retrieved": "2026-12-03",
    "status": "confirmado"
+  },
+  "1367-4803": {
+   "days": 23,
+   "stat": "mediana",
+   "metric": "Median days from submission to first decision",
+   "source": "Oxford University Press",
+   "url": "https://academic.oup.com/bioinformatics/pages/about",
+   "period": "2025",
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "No mesmo ano, a mediana até a decisão final também foi de 23 dias."
   }
  }
 }
