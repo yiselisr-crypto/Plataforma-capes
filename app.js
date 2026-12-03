@@ -346,7 +346,7 @@ function venueLinks(row, kind) {
   if (kind === 'journal') out.push(link(row.scopus_url, 'Scopus'));
   else out.push(link(row.scholar_url, 'Google Scholar Metrics'));
   out.push(link(`https://dblp.org/search/venue?q=${encodeURIComponent(kind === 'conference' && row.sigla ? row.sigla : name)}`, 'DBLP'));
-  out.push(link(`https://duckduckgo.com/?q=${encodeURIComponent(`${kind === 'conference' ? `${row.sigla ?? ''} ` : ''}${name} official website`)}`, 'Buscar o site'));
+  out.push(link(`https://www.google.com/search?q=${encodeURIComponent(`${kind === 'conference' ? `${row.sigla ?? ''} ` : ''}${name} official website`)}`, 'Buscar o site'));
   return out.filter(Boolean).join(' · ');
 }
 
