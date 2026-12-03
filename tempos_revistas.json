@@ -3415,6 +3415,50 @@
    "period": "2025",
    "retrieved": "2026-12-02",
    "status": "confirmado"
+  },
+  "2667-2375": {
+   "days": 7,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/cell-reports-methods",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 51 dias até a decisão após a revisão."
+  },
+  "0169-7439": {
+   "days": 4,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/chemometrics-and-intelligent-laboratory-systems",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 67 dias até a decisão após a revisão."
+  },
+  "2352-6483": {
+   "days": 7,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/smart-health",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 106 dias até a decisão após a revisão."
+  },
+  "0045-7949": {
+   "days": 4,
+   "stat": null,
+   "metric": "Submission to first decision",
+   "source": "Elsevier",
+   "url": "https://www.sciencedirect.com/journal/computers-and-structures",
+   "period": null,
+   "retrieved": "2026-12-02",
+   "status": "confirmado",
+   "note": "Para artigos que vão para revisão, a editora informa 50 dias até a decisão após a revisão."
   }
  }
 }
