@@ -3834,6 +3834,106 @@
    "period": "2025",
    "retrieved": "2026-12-02",
    "status": "confirmado"
+  },
+  "1473-8716": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/IVI",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1350-6501": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/PIJ",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1729-8806": {
+   "days": 10,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/ARX",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "0278-3649": {
+   "days": 11,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/IJR",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1555-4120": {
+   "days": 2,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/GAC",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1555-3434": {
+   "days": 2,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/EDM",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1177-9322": {
+   "days": 9,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/BBI",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1094-3420": {
+   "days": 5,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/HPC",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "1478-0771": {
+   "days": 4,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/JAC",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
+  },
+  "0037-5497": {
+   "days": 1,
+   "stat": "mediana",
+   "metric": "First decision (median number of days)",
+   "source": "SAGE",
+   "url": "https://journals.sagepub.com/overview-metric/SIM",
+   "period": null,
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
   }
  }
 }
