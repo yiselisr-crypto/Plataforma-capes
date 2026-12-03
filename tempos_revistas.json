@@ -4061,6 +4061,17 @@
    "retrieved": "2026-12-03",
    "status": "confirmado",
    "note": "Para artigos que vão para revisão, a editora informa 71 dias até a decisão após a revisão."
+  },
+  "1532-4435": {
+   "days": 200,
+   "stat": "mediana",
+   "metric": "Number of days from submission to decision for papers that are sent to reviewers (median)",
+   "source": "JMLR (lido do gráfico da revista)",
+   "url": "https://www.jmlr.org/stats.html",
+   "period": "2021",
+   "retrieved": "2026-12-03",
+   "status": "estimado",
+   "note": "A revista só publica um gráfico, sem o número escrito, e o último ano é 2021: o valor (cerca de 200 dias) foi lido na linha da mediana. Vale só para artigos enviados à revisão; a mediana vem subindo desde 2015."
   }
  }
 }
