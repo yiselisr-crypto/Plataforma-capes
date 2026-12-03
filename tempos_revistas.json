@@ -3945,6 +3945,38 @@
    "retrieved": "2026-12-03",
    "status": "confirmado",
    "note": "A revista informa \"cerca de 60 dias\" para artigos que passam por revisão, diz que a distribuição tem dois picos (decisões rápidas e lentas) e que busca decidir tudo em até 90 dias."
+  },
+  "1467-5463": {
+   "days": 8,
+   "stat": "mediana",
+   "metric": "Median days from submission to first decision",
+   "source": "Oxford University Press",
+   "url": "https://academic.oup.com/bib/pages/about",
+   "period": "2025",
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "No mesmo ano, a mediana até a decisão final também foi de 8 dias."
+  },
+  "2631-9268": {
+   "days": 44,
+   "stat": "mediana",
+   "metric": "Median days from submission to first decision",
+   "source": "Oxford University Press",
+   "url": "https://academic.oup.com/nargab/pages/about",
+   "period": "2025",
+   "retrieved": "2026-12-03",
+   "status": "confirmado",
+   "note": "Mediana até a decisão final em 2025: 110,5 dias."
+  },
+  "2055-7671": {
+   "days": 63,
+   "stat": "mediana",
+   "metric": "Median days from submission to first decision",
+   "source": "Oxford University Press",
+   "url": "https://academic.oup.com/dsh/pages/about",
+   "period": "2025",
+   "retrieved": "2026-12-03",
+   "status": "confirmado"
   }
  }
 }
