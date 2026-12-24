@@ -127,6 +127,7 @@
   "SIGGRAPH Asia": ["SIGA"],
   "Ubicomp": ["IMWUT"],
   "EMBS": ["BHI"],
-  "VL": ["VL/HCC"]
+  "VL": ["VL/HCC"],
+  "WWW": ["TheWebConf", "TWC", "WebConf"]
  }
 }
