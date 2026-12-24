@@ -55,6 +55,7 @@ let areas = [];
 let meta = {};
 let prazosMeta = null; // prazos.json: deadlines from open databases, refreshed separately from capes_data.json
 let prazosBySigla = {};
+let siglasExtra = { revistas: {}, conferencias: {} };
 let temposMeta = null; // tempos_revistas.json: time to first decision of journals, kept apart from capes_data.json
 let temposByIssn = {};
 let aaMeta = null; // acesso_aberto.json: open access status and CAPES fee waivers, rebuilt twice a year by a GitHub Action
@@ -184,6 +185,63 @@ function accessOf(row) {
   return null;
 }
 
+// ---------- siglas (acronyms) ----------
+
+const SIGLA_CONNECTORS = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'da', 'das', 'de', 'del', 'des', 'do', 'dos', 'e', 'for', 'from',
+  'in', 'into', 'its', 'of', 'on', 'the', 'to', 'via', 'with']);
+const SIGLA_PUBLISHERS = new Set(['acm', 'apsipa', 'bmc', 'caai', 'ccf', 'eurasip', 'iacr', 'ieee', 'iet', 'informs', 'isprs', 'siam']);
+
+const normSigla = (text) => String(text ?? '').normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
+
+// Every acronym that can be read off a name: connectors in or out ("TOG", "TG"), publisher in or out ("IEEE TIP", "TIP"),
+// each side of ":", "/" or " - " alone, and words in capitals whole or by their first letter ("BMCB", "BB").
+function siglasFromName(name) {
+  const clean = String(name ?? '').replace(/\([^)]*\)/g, ' ').replace(/&/g, ' and ').replace(/IEEE\/ACM/g, 'IEEE').replace(/['’]/g, '');
+  const parts = clean.split(/:|\/|\s-\s/);
+  const out = new Set();
+  [clean, ...(parts.length > 1 ? parts : [])].forEach((part) => {
+    const words = part.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const starts = [words];
+    if (words.length > 1 && SIGLA_PUBLISHERS.has(words[0].toLowerCase())) starts.push(words.slice(1));
+    starts.forEach((list) => {
+      let found = [''];
+      list.forEach((word, i) => {
+        const options = [/^[IVX]{2,}$/.test(word) ? word : word[0]]; // "II" stays whole: TCAS-II is not TCAS-I
+        if (SIGLA_CONNECTORS.has(word.toLowerCase()) && list.length > 1) options.push('');
+        else if (word.length > 1 && (word === word.toUpperCase() || (i === 0 && SIGLA_PUBLISHERS.has(word.toLowerCase())))) options.push(word);
+        found = found.flatMap((prefix) => options.map((option) => prefix + option)).slice(0, 512);
+      });
+      found.map(normSigla).filter((sigla) => sigla.length > 1).forEach((sigla) => out.add(sigla));
+    });
+  });
+  return out;
+}
+
+// usual: siglas people really use (capes_data.json and siglas.json). all: the usual ones plus those read off the name.
+function siglasOf(row, kind) {
+  const extra = (kind === 'journal' ? siglasExtra.revistas?.[row.issn] : siglasExtra.conferencias?.[row.sigla]) ?? [];
+  const usual = [row.sigla, ...extra].filter(Boolean);
+  const all = kind === 'journal' ? siglasFromName(row.name) : new Set();
+  usual.forEach((sigla) => {
+    all.add(normSigla(sigla));
+    String(sigla).split('/').forEach((piece) => all.add(normSigla(piece)));
+    const bare = String(sigla).replace(/^(ACM|IEEE)[\s-]+/i, '');
+    all.add(normSigla(bare));
+    const publisher = String(row.name ?? '').match(/\b(ACM|IEEE|IET|SIAM)\b/);
+    if (publisher) all.add(normSigla(`${publisher[1]} ${bare}`));
+  });
+  all.delete('');
+  return { usual: usual.map(normSigla), all };
+}
+
+const isSigla = (row, term) => row.siglas.all.has(normSigla(term));
+
+function matchesTerm(row, term) {
+  if (row.search.includes(term) || isSigla(row, term)) return true;
+  const sigla = normSigla(term);
+  return sigla.length > 2 && row.siglas.usual.some((usual) => usual.startsWith(sigla)); // still typing
+}
+
 function normalizeRows(rows, kind) {
   return (rows ?? []).map((row, index) => {
     const out = {
@@ -202,6 +260,7 @@ function normalizeRows(rows, kind) {
     const issns = Array.isArray(row.issns) ? row.issns : [];
     out.search = [row.name, row.sigla, row.issn, ...issns, ...issns.map((i) => String(i).replace('-', '')),
       out.areas_str, out.areas.join(' '), row.partner_journal].filter(Boolean).join(' ').toLowerCase();
+    out.siglas = siglasOf(row, kind);
     if (kind === 'conference') {
       out.prazo = prazoOf(row.sigla);
       out.deadlineInfo = deadlineInfo(out);
@@ -274,8 +333,9 @@ function filteredRows(kind) {
   const state = filterState(kind);
   const terms = state.q.toLowerCase().split(',').map((term) => term.trim()).filter(Boolean);
   const { key, dir } = view.sort;
+  const bySigla = new Set(terms.length ? view.rows.filter((row) => terms.some((term) => isSigla(row, term))) : []);
 
-  return view.rows.filter((row) => (terms.length === 0 || terms.some((term) => row.search.includes(term)))
+  return view.rows.filter((row) => (terms.length === 0 || terms.some((term) => matchesTerm(row, term)))
     && (state.areas.length === 0 || row.areas.some((area) => state.areas.includes(area)))
     && (state.estratos.length === 0 || state.estratos.includes(row.estrato))
     && matchesLevel(row, state.level)
@@ -284,6 +344,8 @@ function filteredRows(kind) {
     && matchesResponse(row, state.response)
     && matchesAccess(row, state.access))
     .sort((a, b) => {
+      // Whoever has the sigla that was typed comes first, whatever the sorting column.
+      if (bySigla.has(a) !== bySigla.has(b)) return bySigla.has(a) ? -1 : 1;
       let cmp;
       if (key === 'deadline' || key === 'response') {
         // Soonest deadline / fastest answer first; venues without a value always go last.
@@ -1100,6 +1162,7 @@ async function init() {
   // Deadlines are optional: if prazos.json is missing, the old free-text deadlines are shown.
   const prazosPromise = fetch('./prazos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const temposPromise = fetch('./tempos_revistas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const siglasPromise = fetch('./siglas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const aaPromise = fetch('./acesso_aberto.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try {
     const response = await fetch('./capes_data.json');
@@ -1123,6 +1186,7 @@ async function init() {
       aaMeta = aa.meta ?? {};
       aaByIssn = aa.revistas;
     }
+    siglasExtra = (await siglasPromise) ?? siglasExtra;
     views.journal.rows = normalizeRows(raw.revistas, 'journal');
     views.conference.rows = normalizeRows(raw.conferencias, 'conference');
 

@@ -178,6 +178,23 @@ def main():
         except Exception as exc:  # noqa: BLE001
             err(f'acesso_aberto.json could not be read: {exc}')
 
+    # siglas.json is optional (usual acronyms that are not the initials of the name); if present it must be consistent.
+    siglas_path = ROOT / 'siglas.json'
+    if siglas_path.exists():
+        try:
+            siglas = json.loads(siglas_path.read_text(encoding='utf-8'))
+            for group, key in (('revistas', 'issn'), ('conferencias', 'sigla')):
+                known = {r.get(key) for r in data.get(group, [])}
+                recs = siglas.get(group, {})
+                for ident, names in recs.items():
+                    if ident not in known:
+                        warnings.append(f'siglas.json: {ident} is not in capes_data.json')
+                    if not (isinstance(names, list) and names and all(isinstance(n, str) and n.strip() for n in names)):
+                        err(f'siglas.json: {ident} must have a non-empty list of siglas')
+                print(f'siglas.json: {len(recs)} {group} with extra siglas')
+        except Exception as exc:  # noqa: BLE001
+            err(f'siglas.json could not be read: {exc}')
+
     for w in warnings[:20]:
         print(f'WARNING: {w}')
     if len(warnings) > 20:
